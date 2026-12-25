@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Share",
+  "type": "object",
+  "required": [
+    "share_id",
+    "post_id",
+    "user_id",
+    "platform",
+    "target_channel",
+    "created_at"
+  ],
+  "properties": {
+    "share_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "post_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "user_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "platform": {
+      "enum": [
+        "x",
+        "instagram",
+        "tiktok",
+        "reddit"
+      ]
+    },
+    "target_channel": {
+      "enum": [
+        "feed",
+        "story",
+        "direct",
+        "external"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  },
+  "additionalProperties": false
+}

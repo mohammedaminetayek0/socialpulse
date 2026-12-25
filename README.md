@@ -1,8 +1,19 @@
-# SocialPulse Platform — Environnement Docker Compose (`SOC-5`)
+# SocialPulse — Social Media Intelligence Platform
 
-Socle d'infrastructure conteneurisé du projet **SocialPulse — Social Media Intelligence Platform** (EMG Rabat, 2026–2027), correspondant au ticket Jira **`SOC-5`** (*J1 - Environnement Docker Compose (`socialpulse_net`)*).
+Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synthétiques (**X/Twitter**, **Instagram**, **TikTok**, **Reddit**) — **EMG Rabat (2026–2027)**, soutenance prévue le **12 janvier 2027**.
 
-## Services inclus
+---
+
+## Livrables `SOC-4` (Architecture & Contrats de données JSON)
+
+- [Architecture globale](docs/architecture_globale.md)
+- [Validation des contrats JSON](docs/validation_contrats.md)
+- [Stratégie DW et KPIs](docs/strategie_dw_kpis.md)
+- `contracts/` : **6 schémas JSON** (`user`, `post`, `comment`, `reaction`, `share`, `hashtag`) et leurs exemples dans `contracts/examples/`
+
+---
+
+## Livrables `SOC-5` (Environnement Docker Compose — `socialpulse_net`)
 
 | Service | Image | Rôle | Port hôte (`.env` local) | Port interne | Volume |
 |---|---|---|---|---|---|
@@ -16,54 +27,40 @@ Socle d'infrastructure conteneurisé du projet **SocialPulse — Social Media In
 | `streamlit-bi` | Build local | Page de statut live & futurs 4 dashboards | `8501` | `8501` | `./services/streamlit-bi` |
 | `airflow` *(opt.)* | `apache/airflow:2.10.4` | Orchestration optionnelle (`--profile optional`) | `8085` | `8080` | — |
 
-> **Note sur les ports locaux :** sur cette machine, les ports `5432` et `8080` étaient déjà occupés au moment de la configuration. Le fichier `.env` local mappe donc **PostgreSQL sur `5433`** et **Spark UI sur `8088`** (les ports standards restent documentés dans `.env.example`).
+### Démarrage rapide
 
-## Limites mémoire (mitigation risque R2)
+```bash
+cp .env.example .env            # Adaptez les ports si 5432/8080 sont occupés
+docker compose config           # Vérifie la syntaxe
+docker compose up -d --build    # Démarre le socle SOC-5 (~7,9 Go RAM max)
+docker compose ps               # Vérifie la santé des services
+```
+*(Raccourcis disponibles via le `Makefile` : `make up`, `make status`, `make logs`, `make down`, `make up-optional`.)*
 
-Le total maximal cumulé du socle principal est plafonné à **~7,9 Go de RAM** (`minio` 512 Mo, `kafka` 1,5 Go, `spark-master` 1,5 Go, `spark-worker` 2,5 Go, `postgres` 1 Go, `streamlit` 768 Mo).
-
-## Démarrage rapide
-
-1. **Démarrez Docker Desktop** (ou le démon Docker).
-2. Lancez depuis ce dossier :
-   ```bash
-   docker compose config          # Vérifie la syntaxe
-   docker compose up -d --build   # Démarre le socle SOC-5
-   docker compose ps              # Vérifie la santé des services
-   ```
-   *(Ou avec le `Makefile` : `make up`, `make status`, `make logs`, `make down`, `make up-optional`.)*
-
-## URLs locales d'accès
+### URLs locales & topics Kafka
 
 - **Streamlit (statut plateforme)** : `http://localhost:8501`
 - **MinIO Console** : `http://localhost:9001` *(identifiants dans `.env`)*
-- **Spark Master UI** : `http://localhost:8088`
-- **Spark Worker UI** : `http://localhost:8081`
-- **PostgreSQL DW** : `localhost:5433` (`socialpulse_dw`)
-- **Kafka (depuis l'hôte)** : `localhost:9092` *(depuis Docker : `kafka-broker:29092`)*
+- **Spark Master / Worker UI** : `http://localhost:8088` / `http://localhost:8081`
+- **PostgreSQL DW** : `localhost:5433` (`socialpulse_dw`) — schémas `staging`, `dw`, `analytics`
+- **Kafka** : `localhost:9092` (depuis Docker : `kafka-broker:29092`) — topics : `social.posts`, `social.comments`, `social.reactions`, `social.shares`, `social.users`
 
-## Topics Kafka créés automatiquement
-
-- `social.posts`
-- `social.comments`
-- `social.reactions`
-- `social.shares`
-- `social.users`
+---
 
 ## Arborescence
 
 ```text
-SocialPulse_Platform/
+socialpulse/
+├── contracts/               # SOC-4 : 6 JSON Schemas + examples/
+├── docs/                    # SOC-4 : architecture, DW/KPIs, images
+├── infra/postgres/init/     # SOC-5 : 00_init_db.sql
+├── services/
+│   ├── streamlit-bi/        # Dockerfile + app.py (diagnostic live)
+│   ├── python-generator/    # Emplacement SOC-6 / SOC-8
+│   └── nlp-service/         # Emplacement SOC-9 / SOC-15 / SOC-17
+├── spark-apps/              # Scripts PySpark montés dans Spark (SOC-13+)
 ├── docker-compose.yml
 ├── .env.example
-├── .env                 # Local uniquement (ignoré par Git)
-├── .gitignore
 ├── Makefile
-├── README.md
-├── infra/postgres/init/00_init_db.sql
-├── services/
-│   ├── streamlit-bi/    # Dockerfile + app.py (page de diagnostic live)
-│   ├── python-generator/# Emplacement SOC-6 / SOC-8
-│   └── nlp-service/     # Emplacement SOC-9 / SOC-15 / SOC-17
-└── spark-apps/          # Scripts PySpark montés dans Spark (SOC-13+)
+└── SOC-5_verification_report.txt
 ```

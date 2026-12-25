@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User",
+  "type": "object",
+  "required": [
+    "user_id",
+    "platform",
+    "username",
+    "location",
+    "followers_cnt",
+    "account_type",
+    "verified",
+    "created_at"
+  ],
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "platform": {
+      "enum": [
+        "x",
+        "instagram",
+        "tiktok",
+        "reddit"
+      ]
+    },
+    "username": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "country",
+        "region",
+        "city",
+        "timezone"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "followers_cnt": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "account_type": {
+      "enum": [
+        "personal",
+        "creator",
+        "brand"
+      ]
+    },
+    "verified": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reaction",
+  "type": "object",
+  "required": [
+    "reaction_id",
+    "post_id",
+    "user_id",
+    "platform",
+    "reaction_type",
+    "created_at"
+  ],
+  "properties": {
+    "reaction_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "post_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "user_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "platform": {
+      "enum": [
+        "x",
+        "instagram",
+        "tiktok",
+        "reddit"
+      ]
+    },
+    "reaction_type": {
+      "enum": [
+        "like",
+        "love",
+        "haha",
+        "wow",
+        "sad",
+        "angry"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  },
+  "additionalProperties": false
+}

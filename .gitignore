@@ -1,13 +1,14 @@
 .env
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 .pytest_cache/
 .venv/
 venv/
 data/
 logs/
 *.log
+*.zip
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/
