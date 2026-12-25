@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hashtag",
+  "type": "object",
+  "required": [
+    "hashtag_id",
+    "tag_name",
+    "category_label",
+    "viral_burst_flag"
+  ],
+  "properties": {
+    "hashtag_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tag_name": {
+      "type": "string",
+      "pattern": "^[^#\\s]+$"
+    },
+    "category_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "viral_burst_flag": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

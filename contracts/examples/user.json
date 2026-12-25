@@ -1,0 +1,15 @@
+{
+  "user_id": "f94c4605-f749-5d53-bf41-15b452aa7ddc",
+  "platform": "x",
+  "username": "test_user",
+  "location": {
+    "country": "Maroc",
+    "region": "Rabat-Salé-Kénitra",
+    "city": "Rabat",
+    "timezone": "Africa/Casablanca"
+  },
+  "followers_cnt": 1200,
+  "account_type": "creator",
+  "verified": false,
+  "created_at": "2026-12-25T10:00:00Z"
+}
