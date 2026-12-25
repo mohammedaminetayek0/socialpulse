@@ -1,0 +1,62 @@
+==================================================================
+SOCIALPULSE — RAPPORT DE VERIFICATION TICKET SOC-5
+Date de verification : 2026-12-25 15:34:59 UTC
+Tache : J1 - Environnement Docker Compose (socialpulse_net)
+==================================================================
+
+1. ETAT DES CONTENEURS (docker compose ps -a)
+NAME                       IMAGE                      COMMAND                  SERVICE        CREATED              STATUS                          PORTS
+socialpulse-kafka          apache/kafka:3.9.0         "/__cacert_entrypoin…"   kafka-broker   2 minutes ago        Up 2 minutes (healthy)          0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+socialpulse-kafka-init     apache/kafka:3.9.0         "/bin/sh -c 'for top…"   kafka-init     About a minute ago   Exited (0) About a minute ago   
+socialpulse-minio          pgsty/minio:latest         "/usr/bin/docker-ent…"   minio-s3       3 minutes ago        Up 3 minutes (healthy)          0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+socialpulse-minio-init     pgsty/mc:latest            "/bin/sh -c ' mc ali…"   minio-init     3 minutes ago        Exited (0) 3 minutes ago        
+socialpulse-postgres       postgres:16-alpine         "docker-entrypoint.s…"   postgres-dw    3 minutes ago        Up 3 minutes (healthy)          0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+socialpulse-spark-master   apache/spark:3.5.3         "/opt/entrypoint.sh …"   spark-master   3 minutes ago        Up 3 minutes                    0.0.0.0:7077->7077/tcp, [::]:7077->7077/tcp, 0.0.0.0:8088->8080/tcp, [::]:8088->8080/tcp
+socialpulse-spark-worker   apache/spark:3.5.3         "/opt/entrypoint.sh …"   spark-worker   3 minutes ago        Up 3 minutes                    0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+socialpulse-streamlit      socialpulse-streamlit-bi   "streamlit run app.p…"   streamlit-bi   3 minutes ago        Up 3 minutes                    0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+
+2. RESEAU DOCKER
+Name=socialpulse_net Driver=bridge Subnet=172.23.0.0/16
+
+3. VOLUMES PERSISTANTS
+DRIVER    VOLUME NAME
+local     kafka_data
+local     minio_data
+local     pg_warehouse
+
+4. TOPICS KAFKA CREES (apache/kafka:3.9.0 - mode KRaft)
+social.comments
+social.posts
+social.reactions
+social.shares
+social.users
+
+5. SCHEMAS POSTGRESQL (postgres:16-alpine - socialpulse_dw)
+        List of schemas
+   Name    |       Owner       
+-----------+-------------------
+ analytics | socialpulse
+ dw        | socialpulse
+ public    | pg_database_owner
+ staging   | socialpulse
+(4 rows)
+
+
+6. VERIFICATIONS HTTP LOCALES
+MinIO API     (http://localhost:9000/minio/health/live) : HTTP 200
+MinIO Console (http://localhost:9001)                   : HTTP 200
+Spark Master  (http://localhost:8088)                   : HTTP 200
+Spark Worker  (http://localhost:8081)                   : HTTP 200
+Streamlit BI  (http://localhost:8501)                   : HTTP 200
+
+7. BUCKETS MINIO INITIALISES (minio-init exited 0)
+Added `local` successfully.
+Bucket created successfully `local/bronze`.
+Bucket created successfully `local/silver`.
+Bucket created successfully `local/gold`.
+Bucket created successfully `local/iceberg-warehouse`.
+Buckets Medallion MinIO initialisés avec succès.
+
+8. EXIT CODES INIT CONTAINERS
+minio-init status=exited exit=0
+kafka-init status=exited exit=0
