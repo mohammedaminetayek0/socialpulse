@@ -1,0 +1,75 @@
+# ==============================================================================
+# SocialPulse — Configuration des générateurs synthétiques (SOC-6 / SOC-8)
+# Volumes alignés sur la proposition académique & le protocole de tests 10/50/100 %.
+# ==============================================================================
+
+seed: 42
+
+# Fenêtre temporelle simulée (UTC, format ISO-8601 terminé par "Z")
+time_window:
+  users_created_start: "2024-01-01T00:00:00Z"
+  users_created_end:   "2026-12-01T00:00:00Z"
+  posts_start:         "2026-12-01T00:00:00Z"
+  posts_end:           "2026-12-31T23:59:59Z"
+
+# Répartition des 4 plateformes (somme = 1.0)
+platforms:
+  x: 0.34
+  instagram: 0.27
+  tiktok: 0.23
+  reddit: 0.16
+
+# Répartition linguistique (contrats SOC-4 : enum ["fr", "en"])
+languages:
+  fr: 0.65
+  en: 0.35
+
+# Répartition des types de compte (contrats SOC-4 : enum ["personal", "creator", "brand"])
+account_types:
+  personal: 0.72
+  creator: 0.20
+  brand: 0.08
+
+# Répartition vérité terrain NLP (contrats SOC-4 : enum ["positive", "neutral", "negative"])
+sentiment_distribution:
+  positive: 0.44
+  neutral: 0.31
+  negative: 0.25
+
+# Paramètres de la loi de Pareto (queue lourde réaliste)
+pareto:
+  followers_alpha: 1.45
+  author_activity_alpha: 1.65
+  hashtag_alpha: 1.35
+
+# Événements viraux simulés (pics temporels sur des hashtags dédiés)
+viral:
+  post_rate: 0.04
+  burst_windows:
+    - label: "Tech & IA Summit"
+      hashtags: ["ia2027", "bigdata", "spark"]
+      center: "2026-12-10T18:00:00Z"
+      spread_hours: 10
+    - label: "Innovation Maroc"
+      hashtags: ["techmaroc", "rabattech", "emgrabat"]
+      center: "2026-12-18T20:00:00Z"
+      spread_hours: 12
+    - label: "Incident Cloud / Panne"
+      hashtags: ["cloudoutage", "cybersecurite", "devops"]
+      center: "2026-12-23T14:00:00Z"
+      spread_hours: 8
+
+# Profils de volume prêts à l'emploi
+profiles:
+  dev:
+    users: 1000
+    posts: 10000
+  p10:
+    users: 10000
+    posts: 100000
+  p50:
+    users: 50000
+    posts: 500000
+  p100:
+    users: 100000
+    posts: 1000000

@@ -1,0 +1,98 @@
+==================================================================
+SOCIALPULSE — RAPPORT DE VERIFICATION TICKET SOC-6
+Date : 2026-12-26 17:01:17 UTC
+Tache : J2 - Generateurs Python/Faker (users & posts)
+==================================================================
+
+1. TESTS UNITAIRES (pytest -v)
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.3.4, pluggy-1.7.0 -- /home/anas/Downloads/Projet_BIG-DATA&DW/SocialPulse_Platform/services/python-generator/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/anas/Downloads/Projet_BIG-DATA&DW/SocialPulse_Platform/services/python-generator
+configfile: pyproject.toml
+testpaths: tests
+plugins: Faker-33.1.0
+collecting ... collected 3 items
+
+tests/test_soc6_generator.py::test_dev_generation_conforms_to_soc4_schemas PASSED [ 33%]
+tests/test_soc6_generator.py::test_reproducibility_same_seed PASSED      [ 66%]
+tests/test_soc6_generator.py::test_hashtags_have_no_hash_prefix_and_match_content PASSED [100%]
+
+============================== 3 passed in 0.37s ===============================
+
+2. GENERATION PROFIL DEV (1 000 users / 10 000 posts) + VALIDATION SOC-4
+{
+  "task": "SOC-6",
+  "profile": "dev",
+  "seed": 42,
+  "elapsed_seconds": 0.293,
+  "throughput_posts_per_sec": 34129.7,
+  "output_dir": "/home/anas/Downloads/Projet_BIG-DATA&DW/SocialPulse_Platform/data/generated/dev",
+  "files": [
+    "hashtags.jsonl",
+    "users.jsonl",
+    "posts.jsonl"
+  ],
+  "stats": {
+    "users": {
+      "total": 1000,
+      "by_platform": {
+        "x": 346,
+        "instagram": 288,
+        "reddit": 126,
+        "tiktok": 240
+      },
+      "by_account_type": {
+        "brand": 85,
+        "personal": 723,
+        "creator": 192
+      },
+      "verified_count": 54,
+      "followers_min": 10,
+      "followers_median": 105,
+      "followers_max": 158535,
+      "top_10pct_followers_share": 0.8352
+    },
+    "posts": {
+      "total": 10000,
+      "by_platform": {
+        "x": 3078,
+        "tiktok": 2815,
+        "instagram": 3100,
+        "reddit": 1007
+      },
+      "by_lang": {
+        "fr": 6542,
+        "en": 3458
+      },
+      "by_sentiment_truth": {
+        "neutral": 3130,
+        "positive": 4381,
+        "negative": 2489
+      },
+      "viral_count": 414,
+      "viral_rate": 0.0414
+    }
+  },
+  "validation": {
+    "valid": true,
+    "counts": {
+      "hashtags": 35,
+      "users": 1000,
+      "posts": 10000
+    },
+    "fk_violations": 0,
+    "time_violations": 0,
+    "platform_mismatches": 0,
+    "error_count": 0,
+    "sample_errors": []
+  }
+}
+
+3. ECHANTILLONS GENERES
+--- hashtag ---
+{"hashtag_id": "bdd640fb-0667-4ad1-9c80-317fa3b1799d", "tag_name": "bigdata", "category_label": "tech", "viral_burst_flag": true}
+--- user ---
+{"user_id": "23bed01d-43cf-4fde-a493-3b83757750a9", "platform": "x", "username": "mitchellkathryn323", "location": {"country": "Royaume-Uni", "region": "Greater London", "city": "London", "timezone": "Europe/London"}, "followers_cnt": 516, "account_type": "brand", "verified": false, "created_at": "2026-09-25T15:15:17Z"}
+--- post ---
+{"post_id": "6d0473e7-8adf-4e46-9403-fd025a2a83bd", "user_id": "3f07f814-91d6-4f78-a3e9-de99f10c718b", "platform": "x", "content_text": "Résumé de la veille hebdomadaire portant sur le Data Warehousing et les formats ouverts #opensource", "lang": "fr", "timestamp": "2026-12-25T08:58:17Z", "is_viral_event": false, "hashtags": ["opensource"], "sentiment_truth": "neutral"}
