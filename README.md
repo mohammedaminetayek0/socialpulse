@@ -2,6 +2,16 @@
 
 Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synthétiques (**X/Twitter**, **Instagram**, **TikTok**, **Reddit**) — **EMG Rabat (2026–2027)**, soutenance prévue le **12 janvier 2027**.
 
+## État d'avancement (Sprint 1)
+
+| Ticket | Tâche | Responsable | Statut |
+|---|---|---|---|
+| `SOC-4` | Architecture globale & 6 contrats JSON (`Draft 2020-12`) | Mohammed Amine Tayek | ✅ Terminé |
+| `SOC-5` | Environnement Docker Compose (`socialpulse_net`) | Anas Haddou | ✅ Terminé |
+| `SOC-6` | Générateurs Python/Faker (`users`, `posts`, `hashtags`) | Anas Haddou | ✅ Terminé |
+| `SOC-7` | Conception Star Schema (4 faits, 6 dimensions) | Mohammed Amine Tayek | 🔄 En cours |
+| `SOC-8` | Générateurs interactions (`comments`, `reactions`, `shares`) | Anas Haddou | ⏳ À faire |
+
 ---
 
 ## Livrables `SOC-4` (Architecture & Contrats de données JSON)
@@ -47,20 +57,56 @@ docker compose ps               # Vérifie la santé des services
 
 ---
 
+## Livrables `SOC-6` (Générateurs Python / Faker — `users`, `posts`, `hashtags`)
+
+Le service [services/python-generator/](services/python-generator/README.md) génère des données **100 % synthétiques**, **reproductibles** (`seed: 42`) et **strictement validées contre les schémas JSON `SOC-4`** (`Draft 2020-12`, `additionalProperties: false`) :
+
+- **`hashtags.jsonl`** : 35 hashtags catégorisés (tech, IA, Maroc, innovation, incident, sport…) avec drapeaux d'événements viraux.
+- **`users.jsonl`** : 4 plateformes (`x`, `instagram`, `tiktok`, `reddit`), localisations réelles (Maroc + international avec fuseaux horaires), abonnés suivant une **loi de Pareto** et badge `verified` corrélé.
+- **`posts.jsonl`** : écriture streaming `JSONL`, contenus bilingues `fr`/`en` avec étiquette `sentiment_truth` pour l'évaluation NLP, activité auteur Pareto, pics temporels viraux, `hashtags` sans `#` et cohérence `post.timestamp >= user.created_at`.
+
+### Utilisation rapide
+
+```bash
+cd services/python-generator
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# Génération profil dev (1 000 users / 10 000 posts) + validation SOC-4
+python -m generator.main --profile dev --validate
+
+# Paliers disponibles : dev (1k/10k), p10 (10k/100k), p50 (50k/500k), p100 (100k/1M)
+python -m generator.main --profile p10 --seed 42 --validate
+
+# Tests unitaires et de conformité
+pytest -v
+```
+
+### Vérification mesurée (`dev`, `seed: 42`)
+
+- **Tests (`pytest -v`)** : `3 passed` (`0,46 s`)
+- **Débit** : `32 573 posts/sec` (`0,307 s` pour `10 000` posts / `1 000` users / `35` hashtags)
+- **Validation `SOC-4`** : `0` erreur, `0` violation FK, `0` violation temporelle, `0` mismatch plateforme
+- **Distribution Pareto** : top 10 % des comptes = `83,52 %` des abonnés · `4,14 %` de posts viraux
+- Voir le rapport complet dans [SOC-6_verification_report.txt](SOC-6_verification_report.txt). *(Les fichiers volumineux générés dans `data/` sont ignorés par Git.)*
+
+---
+
 ## Arborescence
 
 ```text
 socialpulse/
-├── contracts/               # SOC-4 : 6 JSON Schemas + examples/
-├── docs/                    # SOC-4 : architecture, DW/KPIs, images
-├── infra/postgres/init/     # SOC-5 : 00_init_db.sql
+├── contracts/                   # SOC-4 : 6 JSON Schemas + examples/
+├── docs/                        # SOC-4 : architecture, DW/KPIs, images
+├── infra/postgres/init/         # SOC-5 : 00_init_db.sql
 ├── services/
-│   ├── streamlit-bi/        # Dockerfile + app.py (diagnostic live)
-│   ├── python-generator/    # Emplacement SOC-6 / SOC-8
-│   └── nlp-service/         # Emplacement SOC-9 / SOC-15 / SOC-17
-├── spark-apps/              # Scripts PySpark montés dans Spark (SOC-13+)
+│   ├── streamlit-bi/            # SOC-5 : Dockerfile + app.py (diagnostic live)
+│   ├── python-generator/        # SOC-6 : config.yaml, generator/, tests/, Dockerfile
+│   └── nlp-service/             # Emplacement SOC-9 / SOC-15 / SOC-17
+├── spark-apps/                  # Scripts PySpark montés dans Spark (SOC-13+)
 ├── docker-compose.yml
 ├── .env.example
 ├── Makefile
-└── SOC-5_verification_report.txt
+├── SOC-5_verification_report.txt
+└── SOC-6_verification_report.txt
 ```
