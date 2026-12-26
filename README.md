@@ -9,7 +9,7 @@ Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synt
 | `SOC-4` | Architecture globale & 6 contrats JSON (`Draft 2020-12`) | Mohammed Amine Tayek | ✅ Terminé |
 | `SOC-5` | Environnement Docker Compose (`socialpulse_net`) | Anas Haddou | ✅ Terminé |
 | `SOC-6` | Générateurs Python/Faker (`users`, `posts`, `hashtags`) | Anas Haddou | ✅ Terminé |
-| `SOC-7` | Conception Star Schema (4 faits, 6 dimensions) | Mohammed Amine Tayek | 🔄 En cours |
+| `SOC-7` | Conception Star Schema (4 faits, 6 dimensions) | Mohammed Amine Tayek | 👀 En relecture |
 | `SOC-8` | Générateurs interactions (`comments`, `reactions`, `shares`) | Anas Haddou | ⏳ À faire |
 
 ---
@@ -20,6 +20,7 @@ Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synt
 - [Validation des contrats JSON](docs/validation_contrats.md)
 - [Stratégie DW et KPIs](docs/strategie_dw_kpis.md)
 - `contracts/` : **6 schémas JSON** (`user`, `post`, `comment`, `reaction`, `share`, `hashtag`) et leurs exemples dans `contracts/examples/`
+- [Rapport de vérification SOC-4](SOC-4_verification_report.txt)
 
 ---
 
@@ -92,12 +93,23 @@ pytest -v
 
 ---
 
+## Livrables `SOC-7` (Conception Star Schema — 4 faits, 6 dimensions)
+
+- [Conception détaillée du schéma en étoile](docs/conception_star_schema.md)
+- **Faits** : `fact_social_engagement`, `fact_sentiment`, `fact_trend`, `fact_user_activity`
+- **Dimensions** : `dim_date`, `dim_platform`, `dim_user`, `dim_topic`, `dim_sentiment`, `dim_location`
+- [Rapport de vérification SOC-7](SOC-7_verification_report.txt) *(contrôle documentaire, scripts SQL DDL à venir)*
+
+![Schéma en étoile détaillé](docs/images/star_schema_detaille.png)
+
+---
+
 ## Arborescence
 
 ```text
 socialpulse/
 ├── contracts/                   # SOC-4 : 6 JSON Schemas + examples/
-├── docs/                        # SOC-4 : architecture, DW/KPIs, images
+├── docs/                        # SOC-4 & SOC-7 : architecture, DW/KPIs, star schema, images
 ├── infra/postgres/init/         # SOC-5 : 00_init_db.sql
 ├── services/
 │   ├── streamlit-bi/            # SOC-5 : Dockerfile + app.py (diagnostic live)
@@ -107,6 +119,8 @@ socialpulse/
 ├── docker-compose.yml
 ├── .env.example
 ├── Makefile
+├── SOC-4_verification_report.txt
 ├── SOC-5_verification_report.txt
-└── SOC-6_verification_report.txt
+├── SOC-6_verification_report.txt
+└── SOC-7_verification_report.txt
 ```
