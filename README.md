@@ -9,7 +9,7 @@ Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synt
 | `SOC-4` | Architecture globale & 6 contrats JSON (`Draft 2020-12`) | Mohammed Amine Tayek | ✅ Terminé |
 | `SOC-5` | Environnement Docker Compose (`socialpulse_net`) | Anas Haddou | ✅ Terminé |
 | `SOC-6` | Générateurs Python/Faker (`users`, `posts`, `hashtags`) | Anas Haddou | ✅ Terminé |
-| `SOC-7` | Conception Star Schema (4 faits, 6 dimensions) | Mohammed Amine Tayek | 👀 En relecture |
+| `SOC-7` | Conception Star Schema (4 faits, 6 dimensions) | Mohammed Amine Tayek | ✅ Terminé |
 | `SOC-8` | Générateurs interactions (`comments`, `reactions`, `shares`) | Anas Haddou | ⏳ À faire |
 
 ---
