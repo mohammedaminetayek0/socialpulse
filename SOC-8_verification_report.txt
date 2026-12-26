@@ -1,0 +1,136 @@
+==================================================================
+SOCIALPULSE — RAPPORT DE VERIFICATION TICKET SOC-8
+Date : 2026-12-26 21:45:44 UTC
+Tache : J3 - Generateurs interactions (comments, reactions, shares)
+==================================================================
+
+1. TESTS UNITAIRES (pytest -v — SOC-6 + SOC-8)
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.3.4, pluggy-1.7.0 -- /home/anas/Downloads/Projet_BIG-DATA&DW/SocialPulse_Platform/services/python-generator/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/anas/Downloads/Projet_BIG-DATA&DW/SocialPulse_Platform/services/python-generator
+configfile: pyproject.toml
+testpaths: tests
+plugins: Faker-33.1.0
+collecting ... collected 6 items
+
+tests/test_soc6_generator.py::test_dev_generation_conforms_to_soc4_schemas PASSED [ 16%]
+tests/test_soc6_generator.py::test_reproducibility_same_seed PASSED      [ 33%]
+tests/test_soc6_generator.py::test_hashtags_have_no_hash_prefix_and_match_content PASSED [ 50%]
+tests/test_soc8_interactions.py::test_interactions_conform_to_all_six_soc4_schemas PASSED [ 66%]
+tests/test_soc8_interactions.py::test_interactions_are_deterministic_with_same_seed PASSED [ 83%]
+tests/test_soc8_interactions.py::test_viral_posts_generate_more_engagement_than_normal PASSED [100%]
+
+============================== 6 passed in 1.68s ===============================
+
+2. GENERATION PROFIL DEV (6 ENTITES) + VALIDATION STRICTE SOC-4
+{
+  "task": "SOC-6+SOC-8",
+  "profile": "dev",
+  "seed": 42,
+  "elapsed_seconds": 1.31,
+  "total_records": 70119,
+  "throughput_records_per_sec": 53526.0,
+  "output_dir": "/home/anas/Downloads/Projet_BIG-DATA&DW/SocialPulse_Platform/data/generated/dev",
+  "files": [
+    "hashtags.jsonl",
+    "users.jsonl",
+    "posts.jsonl",
+    "comments.jsonl",
+    "reactions.jsonl",
+    "shares.jsonl"
+  ],
+  "stats": {
+    "users": {
+      "total": 1000,
+      "by_platform": {
+        "x": 346,
+        "instagram": 288,
+        "reddit": 126,
+        "tiktok": 240
+      },
+      "by_account_type": {
+        "brand": 85,
+        "personal": 723,
+        "creator": 192
+      },
+      "verified_count": 54,
+      "followers_min": 10,
+      "followers_median": 105,
+      "followers_max": 158535,
+      "top_10pct_followers_share": 0.8352
+    },
+    "posts": {
+      "total": 10000,
+      "by_platform": {
+        "x": 3078,
+        "tiktok": 2815,
+        "instagram": 3100,
+        "reddit": 1007
+      },
+      "by_lang": {
+        "fr": 6542,
+        "en": 3458
+      },
+      "by_sentiment_truth": {
+        "neutral": 3130,
+        "positive": 4381,
+        "negative": 2489
+      },
+      "viral_count": 414,
+      "viral_rate": 0.0414
+    },
+    "comments": {
+      "total": 10190,
+      "replies": 1128,
+      "reply_rate": 0.1107
+    },
+    "reactions": {
+      "total": 40708,
+      "by_type": {
+        "like": 18535,
+        "love": 6369,
+        "angry": 4260,
+        "sad": 3440,
+        "haha": 3473,
+        "wow": 4631
+      }
+    },
+    "shares": {
+      "total": 8186,
+      "by_channel": {
+        "direct": 1993,
+        "feed": 3418,
+        "story": 1766,
+        "external": 1009
+      }
+    }
+  },
+  "validation": {
+    "valid": true,
+    "counts": {
+      "hashtags": 35,
+      "users": 1000,
+      "posts": 10000,
+      "comments": 10190,
+      "reactions": 40708,
+      "shares": 8186
+    },
+    "fk_violations": 0,
+    "time_violations": 0,
+    "platform_mismatches": 0,
+    "reply_violations": 0,
+    "error_count": 0,
+    "sample_errors": []
+  }
+}
+
+3. ECHANTILLONS D'INTERACTIONS GENERES
+--- comment ---
+{"comment_id": "1a6b3429-b7eb-4f19-9843-9cdbd987a0ba", "post_id": "6d0473e7-8adf-4e46-9403-fd025a2a83bd", "user_id": "9ca4364d-5d9a-49f1-908e-3a956c6e8796", "platform": "x", "text": "Est-ce que la config est reproductible sur Docker ?", "created_at": "2026-12-25T13:02:27Z"}
+--- reply (with reply_to_id) ---
+{"comment_id": "c042191d-a23f-45e7-b546-72808f49f6ed", "post_id": "966b91e7-c435-4e28-8b0c-17099569f8cb", "user_id": "b3eda8f1-026b-4383-a301-ec030e5d8c6a", "platform": "x", "text": "Confirmed on our side as well.", "created_at": "2026-12-10T21:29:17Z", "reply_to_id": "9b7006b1-e3fa-49b2-8625-44c9f39091c7"}
+--- reaction ---
+{"reaction_id": "9daaebef-99c0-4bd2-aecb-d04ddcfaa428", "post_id": "6d0473e7-8adf-4e46-9403-fd025a2a83bd", "user_id": "d664d264-4c6e-47ff-b9de-7a3a486822b9", "platform": "x", "reaction_type": "like", "created_at": "2026-12-25T23:27:08Z"}
+--- share ---
+{"share_id": "9d3b03b5-d90c-466e-b9f6-b8665c10a6d5", "post_id": "38c4f346-e5dd-414c-a70b-ba9c3d5e69df", "user_id": "0653ee85-61e3-4fb4-85e4-9a9e51284026", "platform": "instagram", "target_channel": "direct", "created_at": "2026-12-20T10:11:41Z"}

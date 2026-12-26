@@ -1,9 +1,9 @@
-"""Point d'entrée CLI — Générateurs synthétiques SocialPulse (SOC-6).
+"""Point d'entrée CLI — Générateurs synthétiques SocialPulse (SOC-6 & SOC-8).
 
 Exemples :
   python -m generator.main --profile dev --validate
-  python -m generator.main --profile p10 --seed 42
-  python -m generator.main --users 500 --posts 2500 --output-dir ./data/custom --validate
+  python -m generator.main --profile p10 --seed 42 --validate
+  python -m generator.main --users 500 --posts 2500 --skip-interactions --validate
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from typing import Any
 import yaml
 from faker import Faker
 
+from .generate_interactions import generate_interactions
 from .generate_posts import iter_posts
 from .generate_users import generate_hashtags, generate_users
 from .validate import validate_dataset
@@ -36,7 +37,13 @@ def write_jsonl(path: Path, records) -> int:
     return count
 
 
-def compute_stats(users: list[dict[str, Any]], posts_path: Path) -> dict[str, Any]:
+def compute_stats(
+    users: list[dict[str, Any]],
+    posts_path: Path,
+    comments_path: Path | None = None,
+    reactions_path: Path | None = None,
+    shares_path: Path | None = None,
+) -> dict[str, Any]:
     followers = sorted(u["followers_cnt"] for u in users)
     top10_idx = max(1, int(len(followers) * 0.10))
     total_followers = sum(followers) or 1
@@ -63,7 +70,7 @@ def compute_stats(users: list[dict[str, Any]], posts_path: Path) -> dict[str, An
             if rec["is_viral_event"]:
                 viral_cnt += 1
 
-    return {
+    stats: dict[str, Any] = {
         "users": {
             "total": len(users),
             "by_platform": dict(user_platforms),
@@ -84,6 +91,48 @@ def compute_stats(users: list[dict[str, Any]], posts_path: Path) -> dict[str, An
         },
     }
 
+    if comments_path and comments_path.exists():
+        c_total = 0
+        c_replies = 0
+        with comments_path.open("r", encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                c_total += 1
+                if "reply_to_id" in json.loads(line):
+                    c_replies += 1
+        stats["comments"] = {
+            "total": c_total,
+            "replies": c_replies,
+            "reply_rate": round(c_replies / c_total, 4) if c_total else 0.0,
+        }
+
+    if reactions_path and reactions_path.exists():
+        r_types: Counter[str] = Counter()
+        with reactions_path.open("r", encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                r_types[json.loads(line)["reaction_type"]] += 1
+        stats["reactions"] = {
+            "total": sum(r_types.values()),
+            "by_type": dict(r_types),
+        }
+
+    if shares_path and shares_path.exists():
+        s_ch: Counter[str] = Counter()
+        with shares_path.open("r", encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                s_ch[json.loads(line)["target_channel"]] += 1
+        stats["shares"] = {
+            "total": sum(s_ch.values()),
+            "by_channel": dict(s_ch),
+        }
+
+    return stats
+
 
 def run_generation(
     profile: str | None,
@@ -94,6 +143,7 @@ def run_generation(
     config_path: Path,
     contracts_dir: Path,
     do_validate: bool,
+    include_interactions: bool = True,
 ) -> dict[str, Any]:
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     seed = seed_override if seed_override is not None else int(config["seed"])
@@ -123,42 +173,68 @@ def run_generation(
 
     t0 = time.perf_counter()
     hashtags = generate_hashtags(rng)
-    hashtags_path = output_dir / "hashtags.jsonl"
-    write_jsonl(hashtags_path, hashtags)
+    write_jsonl(output_dir / "hashtags.jsonl", hashtags)
 
     users = generate_users(n_users, config, rng, faker_fr, faker_en)
-    users_path = output_dir / "users.jsonl"
-    write_jsonl(users_path, users)
+    write_jsonl(output_dir / "users.jsonl", users)
 
     posts_path = output_dir / "posts.jsonl"
     write_jsonl(posts_path, iter_posts(n_posts, users, hashtags, config, rng))
+
+    files = ["hashtags.jsonl", "users.jsonl", "posts.jsonl"]
+    comments_path: Path | None = None
+    reactions_path: Path | None = None
+    shares_path: Path | None = None
+    inter_summary: dict[str, Any] | None = None
+
+    if include_interactions:
+        comments_path = output_dir / "comments.jsonl"
+        reactions_path = output_dir / "reactions.jsonl"
+        shares_path = output_dir / "shares.jsonl"
+        inter_summary = generate_interactions(
+            users=users,
+            posts_path=posts_path,
+            comments_path=comments_path,
+            reactions_path=reactions_path,
+            shares_path=shares_path,
+            config=config,
+            rng=rng,
+        )
+        files.extend(["comments.jsonl", "reactions.jsonl", "shares.jsonl"])
+
     elapsed_s = round(time.perf_counter() - t0, 3)
+    total_events = len(hashtags) + len(users) + n_posts + (inter_summary["interactions_total"] if inter_summary else 0)
 
     manifest: dict[str, Any] = {
-        "task": "SOC-6",
+        "task": "SOC-6+SOC-8" if include_interactions else "SOC-6",
         "profile": profile or "custom",
         "seed": seed,
         "elapsed_seconds": elapsed_s,
-        "throughput_posts_per_sec": round(n_posts / elapsed_s, 1) if elapsed_s > 0 else None,
+        "total_records": total_events,
+        "throughput_records_per_sec": round(total_events / elapsed_s, 1) if elapsed_s > 0 else None,
         "output_dir": str(output_dir),
-        "files": ["hashtags.jsonl", "users.jsonl", "posts.jsonl"],
-        "stats": compute_stats(users, posts_path),
+        "files": files,
+        "stats": compute_stats(users, posts_path, comments_path, reactions_path, shares_path),
     }
 
     if do_validate:
-        manifest["validation"] = validate_dataset(output_dir, contracts_dir)
+        manifest["validation"] = validate_dataset(
+            output_dir, contracts_dir, include_interactions=include_interactions
+        )
 
-    manifest_path = output_dir / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    (output_dir / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     return manifest
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Générateurs synthétiques SocialPulse (SOC-6)")
+    parser = argparse.ArgumentParser(description="Générateurs synthétiques SocialPulse (SOC-6 & SOC-8)")
     parser.add_argument("--profile", choices=["dev", "p10", "p50", "p100"], default="dev")
     parser.add_argument("--users", type=int, default=None, help="Surcharge du nombre d'utilisateurs")
     parser.add_argument("--posts", type=int, default=None, help="Surcharge du nombre de publications")
     parser.add_argument("--seed", type=int, default=None, help="Graine aléatoire pour reproductibilité")
+    parser.add_argument("--skip-interactions", action="store_true", help="Génère uniquement hashtags, users et posts")
     parser.add_argument("--config", type=Path, default=SERVICE_ROOT / "config.yaml")
     parser.add_argument("--contracts-dir", type=Path, default=REPO_ROOT / "contracts")
     parser.add_argument("--output-dir", type=Path, default=None)
@@ -178,6 +254,7 @@ def main() -> None:
         config_path=args.config,
         contracts_dir=args.contracts_dir,
         do_validate=args.validate,
+        include_interactions=not args.skip_interactions,
     )
     print(json.dumps(manifest, indent=2, ensure_ascii=False))
     if args.validate and not manifest["validation"]["valid"]:

@@ -10,7 +10,7 @@ Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synt
 | `SOC-5` | Environnement Docker Compose (`socialpulse_net`) | Anas Haddou | ✅ Terminé |
 | `SOC-6` | Générateurs Python/Faker (`users`, `posts`, `hashtags`) | Anas Haddou | ✅ Terminé |
 | `SOC-7` | Conception Star Schema (4 faits, 6 dimensions) | Mohammed Amine Tayek | ✅ Terminé |
-| `SOC-8` | Générateurs interactions (`comments`, `reactions`, `shares`) | Anas Haddou | ⏳ À faire |
+| `SOC-8` | Générateurs interactions (`comments`, `reactions`, `shares`) | Anas Haddou | ✅ Terminé |
 
 ---
 
@@ -104,6 +104,24 @@ pytest -v
 
 ---
 
+## Livrables `SOC-8` (Générateurs d'interactions — `comments`, `reactions`, `shares`)
+
+Extension de [services/python-generator/](services/python-generator/README.md) produisant les 3 flux d'interactions en streaming `JSONL`, **100 % conformes à `contracts/{comment,reaction,share}.schema.json` (`SOC-4`)** :
+
+- **`comments.jsonl`** : commentaires bilingues `fr`/`en` corrélés à `sentiment_truth` + fils de discussion (`reply_to_id` pointant vers un commentaire parent antérieur du même post, omis quand absent).
+- **`reactions.jsonl`** : 6 types (`like`, `love`, `haha`, `wow`, `sad`, `angry`) pondérés selon la polarité du post.
+- **`shares.jsonl`** : 4 canaux (`feed`, `story`, `direct`, `external`).
+- **Réalisme & cohérence** : boost viral (`is_viral_event`) + portée auteur (`followers_cnt`), délai exponentiel après publication, `created_at >= max(post.timestamp, user.created_at)` et plateforme alignée.
+
+### Vérification mesurée (`dev`, `seed: 42`, 6 entités)
+
+- **Tests (`pytest -v`)** : **`6 passed`** (`1,68 s`) — schémas, déterminisme, viralité (`> 3×` plus de réactions sur les posts viraux)
+- **Volume généré** : **`70 119` enregistrements** en **`1,31 s`** (`53 526 records/sec`) — `35` hashtags, `1 000` users, `10 000` posts, `10 190` comments (dont `1 128` réponses), `40 708` reactions, `8 186` shares
+- **Validation stricte `SOC-4` (6 schémas)** : `0` erreur, `0` violation FK, `0` violation temporelle, `0` mismatch plateforme, `0` violation `reply_to_id`
+- Rapport complet : [SOC-8_verification_report.txt](SOC-8_verification_report.txt).
+
+---
+
 ## Arborescence
 
 ```text
@@ -113,7 +131,7 @@ socialpulse/
 ├── infra/postgres/init/         # SOC-5 : 00_init_db.sql
 ├── services/
 │   ├── streamlit-bi/            # SOC-5 : Dockerfile + app.py (diagnostic live)
-│   ├── python-generator/        # SOC-6 : config.yaml, generator/, tests/, Dockerfile
+│   ├── python-generator/        # SOC-6 & SOC-8 : config.yaml, generator/, tests/, Dockerfile
 │   └── nlp-service/             # Emplacement SOC-9 / SOC-15 / SOC-17
 ├── spark-apps/                  # Scripts PySpark montés dans Spark (SOC-13+)
 ├── docker-compose.yml
@@ -122,5 +140,6 @@ socialpulse/
 ├── SOC-4_verification_report.txt
 ├── SOC-5_verification_report.txt
 ├── SOC-6_verification_report.txt
-└── SOC-7_verification_report.txt
+├── SOC-7_verification_report.txt
+└── SOC-8_verification_report.txt
 ```

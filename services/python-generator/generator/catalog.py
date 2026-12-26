@@ -155,3 +155,73 @@ VIRAL_PREFIX_EN = [
     "Breaking discussion —",
     "Live update:",
 ]
+
+# Commentaires synthétiques bilingues (SOC-8) corrélés à la polarité du post
+COMMENT_TEMPLATES: dict[str, dict[str, list[str]]] = {
+    "fr": {
+        "positive": [
+            "Totalement d'accord, super retour !",
+            "Merci pour ce partage très clair.",
+            "Bravo, résultats vraiment convaincants !",
+            "Exactement ce qu'il nous fallait pour avancer.",
+            "Top, je sauvegarde pour notre prochain sprint.",
+            "Excellente approche, bien jouée l'équipe !",
+        ],
+        "neutral": [
+            "Intéressant, vous avez testé avec quelle version ?",
+            "Merci pour l'info, je vais regarder la documentation.",
+            "Point noté, on en discutera en revue technique.",
+            "Est-ce que la config est reproductible sur Docker ?",
+            "Curieux de voir les benchmarks complets.",
+            "Je partage le lien avec mon binôme pour avis.",
+        ],
+        "negative": [
+            "On a eu exactement le même blocage hier.",
+            "Vraiment pénible cette consommation mémoire…",
+            "Oui, la doc manque d'exemples concrets.",
+            "Espérons un correctif rapide sur la prochaine release.",
+            "Même erreur de latence observée de notre côté.",
+            "Franchement décevant sous forte charge.",
+        ],
+    },
+    "en": {
+        "positive": [
+            "Totally agree, awesome write-up!",
+            "Thanks for sharing this — super helpful.",
+            "Great job, really impressive results!",
+            "Bookmarking this for our next sprint.",
+            "Clean architecture, love how practical it is.",
+        ],
+        "neutral": [
+            "Interesting! Which version did you benchmark?",
+            "Good to know, checking the docs later today.",
+            "Have you tested this setup on Docker Compose?",
+            "Curious to see the full latency metrics.",
+            "Sharing this thread with my teammate.",
+        ],
+        "negative": [
+            "Ran into the exact same issue yesterday.",
+            "Memory overhead on local machines is tough.",
+            "Yep, error logs are way too vague here.",
+            "Hoping for a solid patch in the next release.",
+            "Seeing similar latency spikes on our side.",
+        ],
+    },
+}
+
+REPLY_TEMPLATES: dict[str, list[str]] = {
+    "fr": [
+        "Merci pour ta réponse !",
+        "Bien vu, je teste ça tout de suite.",
+        "Oui, confirmé de mon côté aussi.",
+        "Bonne question, je fais le point juste après.",
+        "D'accord avec toi sur ce détail.",
+    ],
+    "en": [
+        "Thanks for the reply!",
+        "Good point, I'll test that right away.",
+        "Confirmed on our side as well.",
+        "Great question — following up shortly.",
+        "Agreed, that matches what we observed.",
+    ],
+}

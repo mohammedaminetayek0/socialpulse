@@ -4,7 +4,10 @@ Ce service produit des jeux de données **100 % synthétiques**, **reproductible
 
 - `hashtags.jsonl` (`contracts/hashtag.schema.json`) : référentiel thématique avec indicateurs d'événements viraux ;
 - `users.jsonl` (`contracts/user.schema.json`) : 4 plateformes (`x`, `instagram`, `tiktok`, `reddit`), localisation détaillée (`Maroc` + international), abonnés selon une **loi de Pareto** et badge `verified` corrélé ;
-- `posts.jsonl` (`contracts/post.schema.json`) : contenus bilingues `fr`/`en`, `sentiment_truth` (`positive`/`neutral`/`negative`) pour l'évaluation NLP, activité auteur Pareto, pics viraux temporels, `hashtags` sans `#` et cohérence `post.timestamp >= user.created_at`.
+- `posts.jsonl` (`contracts/post.schema.json`) : contenus bilingues `fr`/`en`, `sentiment_truth` (`positive`/`neutral`/`negative`) pour l'évaluation NLP, activité auteur Pareto, pics viraux temporels, `hashtags` sans `#` et cohérence `post.timestamp >= user.created_at` ;
+- `comments.jsonl` (`contracts/comment.schema.json`) : commentaires bilingues corrélés à la polarité du post + fils de discussion (`reply_to_id` optionnel, omis si absent) ;
+- `reactions.jsonl` (`contracts/reaction.schema.json`) : 6 types de réactions pondérés par `sentiment_truth` ;
+- `shares.jsonl` (`contracts/share.schema.json`) : 4 canaux de partage (`feed`, `story`, `direct`, `external`).
 
 ## Profils de volume (`config.yaml`)
 
@@ -34,5 +37,6 @@ pytest -v
 
 *(Les sorties volumineuses sont écrites dans `data/generated/`, dossier ignoré par `.gitignore`.)*
 
-## Prochaine étape (`SOC-8`)
-Ajout des générateurs d'interactions (`comments`, `reactions`, `shares`) conformes à `contracts/{comment,reaction,share}.schema.json` et des producers Kafka vers les 5 topics `social.*` (`SOC-10`).
+## Prochaine étape (`SOC-10`)
+Branchement des producers Kafka vers les 5 topics `social.*` (`social.posts`, `social.comments`, `social.reactions`, `social.shares`, `social.users`).
+*(Option disponible : `--skip-interactions` pour générer uniquement les 3 entités `SOC-6`.)*

@@ -73,3 +73,50 @@ profiles:
   p100:
     users: 100000
     posts: 1000000
+
+# Paramètres des interactions (SOC-8 : comments, reactions, shares)
+interactions:
+  # Probabilité qu'un commentaire soit une réponse à un commentaire parent (reply_to_id)
+  reply_rate: 0.25
+  # Délai maximal réaliste après publication (heures)
+  max_delay_hours: 72
+  # Moyennes d'interactions par publication (normale vs. virale)
+  avg_per_post:
+    comments:
+      normal: 0.7
+      viral: 4.5
+    reactions:
+      normal: 2.8
+      viral: 18.0
+    shares:
+      normal: 0.5
+      viral: 5.0
+  # Pondération des réactions selon sentiment_truth du post
+  reaction_weights_by_sentiment:
+    positive:
+      like: 0.52
+      love: 0.30
+      wow: 0.10
+      haha: 0.06
+      sad: 0.01
+      angry: 0.01
+    neutral:
+      like: 0.58
+      wow: 0.14
+      haha: 0.14
+      love: 0.06
+      sad: 0.04
+      angry: 0.04
+    negative:
+      angry: 0.36
+      sad: 0.28
+      like: 0.18
+      wow: 0.10
+      haha: 0.06
+      love: 0.02
+  # Canaux de partage (contrat SOC-4 : enum ["feed", "story", "direct", "external"])
+  share_channel_weights:
+    feed: 0.42
+    story: 0.22
+    direct: 0.24
+    external: 0.12
