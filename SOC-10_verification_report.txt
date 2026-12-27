@@ -1,0 +1,184 @@
+==================================================================
+SOCIALPULSE — RAPPORT DE VERIFICATION TICKET SOC-10
+Date : 2026-12-27 17:35:58 UTC
+Tache : J4 - Deploiement Kafka (5 topics sociaux & producers Python)
+==================================================================
+
+1. TESTS UNITAIRES (pytest -v — SOC-6 + SOC-8 + SOC-10)
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.3.4, pluggy-1.7.0 -- /home/anas/Downloads/Projet_BIG-DATA&DW/SocialPulse_Platform/services/python-generator/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/anas/Downloads/Projet_BIG-DATA&DW/SocialPulse_Platform/services/python-generator
+configfile: pyproject.toml
+testpaths: tests
+plugins: Faker-33.1.0
+collecting ... collected 9 items
+
+tests/test_soc10_kafka_producer.py::test_five_official_topics_mapped PASSED [ 11%]
+tests/test_soc10_kafka_producer.py::test_extract_key_is_deterministic_utf8 PASSED [ 22%]
+tests/test_soc10_kafka_producer.py::test_serialize_value_preserves_utf8_json PASSED [ 33%]
+tests/test_soc6_generator.py::test_dev_generation_conforms_to_soc4_schemas PASSED [ 44%]
+tests/test_soc6_generator.py::test_reproducibility_same_seed PASSED      [ 55%]
+tests/test_soc6_generator.py::test_hashtags_have_no_hash_prefix_and_match_content PASSED [ 66%]
+tests/test_soc8_interactions.py::test_interactions_conform_to_all_six_soc4_schemas PASSED [ 77%]
+tests/test_soc8_interactions.py::test_interactions_are_deterministic_with_same_seed PASSED [ 88%]
+tests/test_soc8_interactions.py::test_viral_posts_generate_more_engagement_than_normal PASSED [100%]
+
+============================== 9 passed in 1.77s ===============================
+
+2. DESCRIPTION DES 5 TOPICS KAFKA (script idempotent)
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+WARNING: Due to limitations in metric names, topics with a period ('.') or underscore ('_') could collide. To avoid issues it is best to use either, but not both.
+
+=== Topics Kafka SocialPulse vérifiés ===
+Topic: social.users	TopicId: yB4nvKhZRf-fCO1qZC4G1Q	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: social.users	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.users	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.users	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: social.reactions	TopicId: Qu0Jm-GVSA-kqiEhPDodeA	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: social.reactions	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.reactions	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.reactions	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: social.posts	TopicId: 3NgIbCGuSF6yXfM4xUp0Aw	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: social.posts	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.posts	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.posts	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: social.shares	TopicId: a9b_v8PfQlSQ4gWB28rPSg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: social.shares	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.shares	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.shares	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: social.comments	TopicId: qkjX0EQmTySUUfjQtAuOoA	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: social.comments	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.comments	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: social.comments	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+3. PUBLICATION REELLE DU DATASET DEV VERS KAFKA (localhost:9092)
+{
+  "task": "SOC-10",
+  "bootstrap_servers": "localhost:9092",
+  "data_dir": "../../data/generated/dev",
+  "limit_per_topic": null,
+  "total_sent": 70084,
+  "total_elapsed_seconds": 4.753,
+  "overall_events_per_sec": 14745.2,
+  "topics": {
+    "social.users": {
+      "file": "users.jsonl",
+      "key_field": "user_id",
+      "sent": 1000,
+      "elapsed_seconds": 0.096,
+      "events_per_sec": 10416.7
+    },
+    "social.posts": {
+      "file": "posts.jsonl",
+      "key_field": "user_id",
+      "sent": 10000,
+      "elapsed_seconds": 0.793,
+      "events_per_sec": 12610.3
+    },
+    "social.comments": {
+      "file": "comments.jsonl",
+      "key_field": "post_id",
+      "sent": 10190,
+      "elapsed_seconds": 0.743,
+      "events_per_sec": 13714.7
+    },
+    "social.reactions": {
+      "file": "reactions.jsonl",
+      "key_field": "post_id",
+      "sent": 40708,
+      "elapsed_seconds": 2.547,
+      "events_per_sec": 15982.7
+    },
+    "social.shares": {
+      "file": "shares.jsonl",
+      "key_field": "post_id",
+      "sent": 8186,
+      "elapsed_seconds": 0.574,
+      "events_per_sec": 14261.3
+    }
+  }
+}
+
+4. VERIFICATION OFFSETS, PARTITIONS & SCHEMAS SOC-4 SUR LES 5 TOPICS
+{
+  "task": "SOC-10",
+  "bootstrap_servers": "localhost:9092",
+  "all_topics_valid": true,
+  "total_messages_all_topics": 70084,
+  "topics": {
+    "social.users": {
+      "exists": true,
+      "partitions": 3,
+      "messages_total": 1000,
+      "messages_by_partition": {
+        "0": 332,
+        "1": 349,
+        "2": 319
+      },
+      "sample_checked": 5,
+      "sample_valid": 5,
+      "sample_errors": [],
+      "valid": true
+    },
+    "social.posts": {
+      "exists": true,
+      "partitions": 3,
+      "messages_total": 10000,
+      "messages_by_partition": {
+        "0": 3330,
+        "1": 3437,
+        "2": 3233
+      },
+      "sample_checked": 5,
+      "sample_valid": 5,
+      "sample_errors": [],
+      "valid": true
+    },
+    "social.comments": {
+      "exists": true,
+      "partitions": 3,
+      "messages_total": 10190,
+      "messages_by_partition": {
+        "0": 3479,
+        "1": 3400,
+        "2": 3311
+      },
+      "sample_checked": 5,
+      "sample_valid": 5,
+      "sample_errors": [],
+      "valid": true
+    },
+    "social.reactions": {
+      "exists": true,
+      "partitions": 3,
+      "messages_total": 40708,
+      "messages_by_partition": {
+        "0": 13845,
+        "1": 13686,
+        "2": 13177
+      },
+      "sample_checked": 5,
+      "sample_valid": 5,
+      "sample_errors": [],
+      "valid": true
+    },
+    "social.shares": {
+      "exists": true,
+      "partitions": 3,
+      "messages_total": 8186,
+      "messages_by_partition": {
+        "0": 2740,
+        "1": 2766,
+        "2": 2680
+      },
+      "sample_checked": 5,
+      "sample_valid": 5,
+      "sample_errors": [],
+      "valid": true
+    }
+  }
+}

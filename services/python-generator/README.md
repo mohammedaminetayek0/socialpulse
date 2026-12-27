@@ -37,6 +37,15 @@ pytest -v
 
 *(Les sorties volumineuses sont écrites dans `data/generated/`, dossier ignoré par `.gitignore`.)*
 
-## Prochaine étape (`SOC-10`)
-Branchement des producers Kafka vers les 5 topics `social.*` (`social.posts`, `social.comments`, `social.reactions`, `social.shares`, `social.users`).
+## Kafka (`SOC-10`)
+```bash
+# Publication des 5 flux JSONL vers Kafka (localhost:9092)
+python -m generator.kafka_producer --bootstrap-servers localhost:9092 --data-dir ../../data/generated/dev
+
+# Vérification des 5 topics, offsets par partition et schémas SOC-4
+python -m generator.kafka_verify --bootstrap-servers localhost:9092 --sample 5
+```
+
+## Prochaine étape (`SOC-11`)
+Ingestion depuis Kafka vers **MinIO / Apache Iceberg** (couche **Bronze** partitionnée par date et plateforme) + script de repli batch Parquet.
 *(Option disponible : `--skip-interactions` pour générer uniquement les 3 entités `SOC-6`.)*

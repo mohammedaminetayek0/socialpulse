@@ -11,6 +11,7 @@ Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synt
 | `SOC-6` | Générateurs Python/Faker (`users`, `posts`, `hashtags`) | Anas Haddou | ✅ Terminé |
 | `SOC-7` | Conception Star Schema (4 faits, 6 dimensions) | Mohammed Amine Tayek | ✅ Terminé |
 | `SOC-8` | Générateurs interactions (`comments`, `reactions`, `shares`) | Anas Haddou | ✅ Terminé |
+| `SOC-10` | Déploiement Kafka (5 topics sociaux & producers Python) | Anas Haddou | ✅ Terminé |
 
 ---
 
@@ -122,16 +123,42 @@ Extension de [services/python-generator/](services/python-generator/README.md) p
 
 ---
 
+## Livrables `SOC-10` (Kafka KRaft — 5 topics & producers Python)
+
+- **[infra/kafka/create_topics.sh](infra/kafka/create_topics.sh)** — Création idempotente des 5 topics (`social.users`, `social.posts`, `social.comments`, `social.reactions`, `social.shares` — 3 partitions, RF=1) et inspection `--describe`.
+- **[services/python-generator/generator/kafka_producer.py](services/python-generator/generator/kafka_producer.py)** — Producer streaming (`kafka-python-ng`, `acks=all`, `gzip`) publiant les JSONL `SOC-6`/`SOC-8` vers les 5 topics avec clé de partitionnement déterministe (`user_id` / `post_id`).
+- **[services/python-generator/generator/kafka_verify.py](services/python-generator/generator/kafka_verify.py)** — Vérification des partitions, offsets réels par partition et validation des messages consommés contre les schémas `SOC-4`.
+- **[services/python-generator/tests/test_soc10_kafka_producer.py](services/python-generator/tests/test_soc10_kafka_producer.py)** — Tests unitaires du mapping, des clés et de la sérialisation UTF-8.
+
+### Vérification mesurée (broker Kafka live, dataset `dev`)
+
+- **Tests (`pytest -v`)** : **`9 passed`** (`1,77 s`) — `SOC-6` + `SOC-8` + `SOC-10`
+- **Publication réelle** : **`70 084` événements** publiés et confirmés en **`4,75 s`** (**`14 745 events/sec`**, `0` perte) :
+  - `social.users` : `1 000` (`332 / 349 / 319`) · `social.posts` : `10 000` (`3 330 / 3 437 / 3 233`) · `social.comments` : `10 190` (`3 479 / 3 400 / 3 311`) · `social.reactions` : `40 708` (`13 845 / 13 686 / 13 177`) · `social.shares` : `8 186` (`2 740 / 2 766 / 2 680`)
+- **Validation des messages consommés** : **`25/25`** échantillons valides contre les schémas `SOC-4` (`0` erreur)
+- Rapport complet : [SOC-10_verification_report.txt](SOC-10_verification_report.txt).
+
+```bash
+./infra/kafka/create_topics.sh
+cd services/python-generator
+.venv/bin/python -m generator.kafka_producer --bootstrap-servers localhost:9092 --data-dir ../../data/generated/dev
+.venv/bin/python -m generator.kafka_verify --bootstrap-servers localhost:9092 --sample 5
+```
+
+---
+
 ## Arborescence
 
 ```text
 socialpulse/
 ├── contracts/                   # SOC-4 : 6 JSON Schemas + examples/
 ├── docs/                        # SOC-4 & SOC-7 : architecture, DW/KPIs, star schema, images
-├── infra/postgres/init/         # SOC-5 : 00_init_db.sql
+├── infra/
+│   ├── kafka/create_topics.sh   # SOC-10 : création idempotente & describe des 5 topics
+│   └── postgres/init/           # SOC-5 : 00_init_db.sql
 ├── services/
 │   ├── streamlit-bi/            # SOC-5 : Dockerfile + app.py (diagnostic live)
-│   ├── python-generator/        # SOC-6 & SOC-8 : config.yaml, generator/, tests/, Dockerfile
+│   ├── python-generator/        # SOC-6, SOC-8 & SOC-10 : générateurs, producer Kafka, tests
 │   └── nlp-service/             # Emplacement SOC-9 / SOC-15 / SOC-17
 ├── spark-apps/                  # Scripts PySpark montés dans Spark (SOC-13+)
 ├── docker-compose.yml
@@ -141,5 +168,6 @@ socialpulse/
 ├── SOC-5_verification_report.txt
 ├── SOC-6_verification_report.txt
 ├── SOC-7_verification_report.txt
-└── SOC-8_verification_report.txt
+├── SOC-8_verification_report.txt
+└── SOC-10_verification_report.txt
 ```
