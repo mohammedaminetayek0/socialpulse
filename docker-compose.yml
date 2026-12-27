@@ -142,11 +142,22 @@ services:
       SPARK_NO_DAEMONIZE: "true"
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-socialpulse}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-socialpulse_minio_dev}
+      MINIO_ENDPOINT: http://minio-s3:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-socialpulse}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-socialpulse_minio_dev}
+      POSTGRES_HOST: postgres-dw
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-socialpulse_dw}
+      POSTGRES_USER: ${POSTGRES_USER:-socialpulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-socialpulse_dw_dev}
+      KAFKA_BOOTSTRAP_SERVERS: kafka-broker:29092
     ports:
       - "${SPARK_UI_PORT:-8080}:8080"
       - "${SPARK_MASTER_PORT:-7077}:7077"
     volumes:
       - ./spark-apps:/opt/spark-apps
+      - ./infra/spark/jars:/opt/spark/extra-jars:ro
+      - ./data:/opt/data:ro
     networks:
       - socialpulse_net
     mem_limit: 1536m
@@ -168,10 +179,21 @@ services:
       SPARK_NO_DAEMONIZE: "true"
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-socialpulse}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-socialpulse_minio_dev}
+      MINIO_ENDPOINT: http://minio-s3:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-socialpulse}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-socialpulse_minio_dev}
+      POSTGRES_HOST: postgres-dw
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-socialpulse_dw}
+      POSTGRES_USER: ${POSTGRES_USER:-socialpulse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-socialpulse_dw_dev}
+      KAFKA_BOOTSTRAP_SERVERS: kafka-broker:29092
     ports:
       - "${SPARK_WORKER_UI_PORT:-8081}:8081"
     volumes:
       - ./spark-apps:/opt/spark-apps
+      - ./infra/spark/jars:/opt/spark/extra-jars:ro
+      - ./data:/opt/data:ro
     networks:
       - socialpulse_net
     mem_limit: 2560m

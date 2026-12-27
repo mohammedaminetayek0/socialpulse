@@ -12,6 +12,7 @@ Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synt
 | `SOC-7` | Conception Star Schema (4 faits, 6 dimensions) | Mohammed Amine Tayek | ✅ Terminé |
 | `SOC-8` | Générateurs interactions (`comments`, `reactions`, `shares`) | Anas Haddou | ✅ Terminé |
 | `SOC-10` | Déploiement Kafka (5 topics sociaux & producers Python) | Anas Haddou | ✅ Terminé |
+| `SOC-11` | Ingestion MinIO / Apache Iceberg (Bronze + repli batch) | Anas Haddou | ✅ Terminé |
 
 ---
 
@@ -147,6 +148,26 @@ cd services/python-generator
 
 ---
 
+## Livrables `SOC-11` (Data Lakehouse Bronze — MinIO / Apache Iceberg v2)
+
+Architecture **catalogue JDBC Apache Iceberg dans PostgreSQL** (`iceberg_catalog`) + stockage objet **MinIO S3A** (`iceberg-warehouse/` & `bronze/`), partagée directement avec PySpark (`SOC-13+`) sans conteneur supplémentaire :
+
+- **[infra/spark/download_jars.sh](infra/spark/download_jars.sh)** — Télécharge les 8 JARs compatibles Spark `3.5.3` / Hadoop `3.3.4` / Scala `2.12` (`iceberg-spark-runtime-3.5`, `hadoop-aws`, `aws-java-sdk-bundle`, `spark-sql-kafka-0-10`, `kafka-clients`, `commons-pool2`, `postgresql`) dans `infra/spark/jars/` *(ignoré par Git)*.
+- **[infra/postgres/init/01_iceberg_catalog.sql](infra/postgres/init/01_iceberg_catalog.sql)** — Schéma PostgreSQL dédié `iceberg_catalog`.
+- **[spark-apps/common.py](spark-apps/common.py)** — Factory `SparkSession` partagée (Iceberg JDBC + MinIO S3A).
+- **[spark-apps/ingest_bronze_kafka.py](spark-apps/ingest_bronze_kafka.py)** — **Mode principal** : consomme les 5 topics Kafka + `hashtags.jsonl` et écrit les **6 tables Apache Iceberg v2** (`socialpulse.bronze.*`, partitionnées `ingestion_date` / `platform`, charge `raw_json` + métadonnées Kafka) + copie Parquet brute dans `s3a://bronze/`.
+- **[spark-apps/ingest_bronze_batch.py](spark-apps/ingest_bronze_batch.py)** — **Plan B (repli batch)** : lit directement les JSONL et écrit en Parquet partitionné dans `s3a://bronze/batch_fallback/` (sans Kafka).
+- **[spark-apps/verify_bronze.py](spark-apps/verify_bronze.py)** — Vérifie snapshots, schémas, comptages et partitions des 6 tables Iceberg.
+
+### Vérification mesurée (`dev`, `2026-12-27`)
+
+- **Ingestion Kafka → Iceberg Bronze + Parquet :** **`70 119` lignes** en **`24,30 s`** (`0` perte : `35` hashtags, `1 000` users, `10 000` posts, `10 190` comments, `40 708` reactions, `8 186` shares)
+- **Plan B (repli batch direct JSONL → MinIO Parquet) :** **`70 119` lignes** en **`12,38 s`**
+- **Catalogue JDBC PostgreSQL :** **6 tables** enregistrées dans `iceberg_catalog.iceberg_tables` (`format-version=2`, Parquet)
+- Rapport complet : [SOC-11_verification_report.txt](SOC-11_verification_report.txt).
+
+---
+
 ## Arborescence
 
 ```text
@@ -155,12 +176,13 @@ socialpulse/
 ├── docs/                        # SOC-4 & SOC-7 : architecture, DW/KPIs, star schema, images
 ├── infra/
 │   ├── kafka/create_topics.sh   # SOC-10 : création idempotente & describe des 5 topics
-│   └── postgres/init/           # SOC-5 : 00_init_db.sql
+│   ├── postgres/init/           # SOC-5 & SOC-11 : 00_init_db.sql, 01_iceberg_catalog.sql
+│   └── spark/download_jars.sh   # SOC-11 : 8 JARs Iceberg/S3A/Kafka/PG (jars/ ignoré)
 ├── services/
 │   ├── streamlit-bi/            # SOC-5 : Dockerfile + app.py (diagnostic live)
 │   ├── python-generator/        # SOC-6, SOC-8 & SOC-10 : générateurs, producer Kafka, tests
 │   └── nlp-service/             # Emplacement SOC-9 / SOC-15 / SOC-17
-├── spark-apps/                  # Scripts PySpark montés dans Spark (SOC-13+)
+├── spark-apps/                  # SOC-11+ : common.py, ingest_bronze_{kafka,batch}.py, verify_bronze.py
 ├── docker-compose.yml
 ├── .env.example
 ├── Makefile
@@ -169,5 +191,6 @@ socialpulse/
 ├── SOC-6_verification_report.txt
 ├── SOC-7_verification_report.txt
 ├── SOC-8_verification_report.txt
-└── SOC-10_verification_report.txt
+├── SOC-10_verification_report.txt
+└── SOC-11_verification_report.txt
 ```

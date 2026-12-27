@@ -1,0 +1,303 @@
+==================================================================
+SOCIALPULSE — RAPPORT DE VERIFICATION TICKET SOC-11
+Date : 2026-12-27 18:46:29 UTC
+Tache : J5 - Ingestion MinIO / Apache Iceberg (Bronze + Repli Batch)
+==================================================================
+
+1. INGESTION PRINCIPALE : KAFKA (5 topics) + hashtags -> ICEBERG BRONZE & PARQUET
+26/12/27 18:46:38 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/27 18:46:43 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/27 18:46:48 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/27 18:46:50 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/27 18:46:53 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/27 18:46:55 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+{
+  "task": "SOC-11",
+  "mode": "kafka_to_iceberg_bronze",
+  "ingestion_date": "2026-12-27",
+  "total_rows": 70119,
+  "total_elapsed_seconds": 24.296,
+  "tables": [
+    {
+      "entity": "users",
+      "source": "kafka:social.users",
+      "iceberg_table": "socialpulse.bronze.users",
+      "parquet_path": "s3a://bronze/users",
+      "rows": 1000,
+      "elapsed_seconds": 9.912
+    },
+    {
+      "entity": "posts",
+      "source": "kafka:social.posts",
+      "iceberg_table": "socialpulse.bronze.posts",
+      "parquet_path": "s3a://bronze/posts",
+      "rows": 10000,
+      "elapsed_seconds": 2.589
+    },
+    {
+      "entity": "comments",
+      "source": "kafka:social.comments",
+      "iceberg_table": "socialpulse.bronze.comments",
+      "parquet_path": "s3a://bronze/comments",
+      "rows": 10190,
+      "elapsed_seconds": 2.454
+    },
+    {
+      "entity": "reactions",
+      "source": "kafka:social.reactions",
+      "iceberg_table": "socialpulse.bronze.reactions",
+      "parquet_path": "s3a://bronze/reactions",
+      "rows": 40708,
+      "elapsed_seconds": 2.883
+    },
+    {
+      "entity": "shares",
+      "source": "kafka:social.shares",
+      "iceberg_table": "socialpulse.bronze.shares",
+      "parquet_path": "s3a://bronze/shares",
+      "rows": 8186,
+      "elapsed_seconds": 1.986
+    },
+    {
+      "entity": "hashtags",
+      "source": "/opt/data/generated/dev/hashtags.jsonl",
+      "iceberg_table": "socialpulse.bronze.hashtags",
+      "parquet_path": "s3a://bronze/hashtags",
+      "rows": 35,
+      "elapsed_seconds": 1.087
+    }
+  ]
+}
+
+2. VERIFICATION TABLES APACHE ICEBERG BRONZE (6 tables)
+26/12/27 18:47:06 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+{
+  "task": "SOC-11",
+  "catalog": "socialpulse",
+  "namespace": "bronze",
+  "tables": {
+    "hashtags": {
+      "rows": 35,
+      "columns": [
+        "raw_json",
+        "hashtag_id",
+        "tag_name",
+        "source",
+        "ingestion_date"
+      ],
+      "snapshots": 1,
+      "last_operation": "append",
+      "ingestion_dates": [
+        "2026-12-27"
+      ],
+      "sample_raw_json": "{\"hashtag_id\": \"bdd640fb-0667-4ad1-9c80-317fa3b1799d\", \"tag_name\": \"bigdata\", \"category_label\": \"tech\", \"viral_burst_flag\": true}"
+    },
+    "users": {
+      "rows": 1000,
+      "columns": [
+        "raw_json",
+        "kafka_key",
+        "kafka_topic",
+        "kafka_partition",
+        "kafka_offset",
+        "kafka_timestamp",
+        "platform",
+        "ingestion_date"
+      ],
+      "snapshots": 1,
+      "last_operation": "append",
+      "by_platform": {
+        "instagram": 288,
+        "reddit": 126,
+        "tiktok": 240,
+        "x": 346
+      },
+      "ingestion_dates": [
+        "2026-12-27"
+      ],
+      "sample_raw_json": "{\"user_id\":\"aabc25fa-3fe1-4e47-ae9b-ec3635c7936c\",\"platform\":\"instagram\",\"username\":\"raynaudluce374\",\"location\":{\"country\":\"Maroc\",\"region\":\"Rabat-Salé-Kénitra\",\"city\":\"Rabat\",\"timezone\":\"Africa/Casablanca\"},\"followers_cnt\":184,\"account_type\":\"personal\",\"verified\":false,\"created_at\":\"2025-07-09T20:05:42Z\"}"
+    },
+    "posts": {
+      "rows": 10000,
+      "columns": [
+        "raw_json",
+        "kafka_key",
+        "kafka_topic",
+        "kafka_partition",
+        "kafka_offset",
+        "kafka_timestamp",
+        "platform",
+        "ingestion_date"
+      ],
+      "snapshots": 1,
+      "last_operation": "append",
+      "by_platform": {
+        "instagram": 3100,
+        "reddit": 1007,
+        "tiktok": 2815,
+        "x": 3078
+      },
+      "ingestion_dates": [
+        "2026-12-27"
+      ],
+      "sample_raw_json": "{\"post_id\":\"38c4f346-e5dd-414c-a70b-ba9c3d5e69df\",\"user_id\":\"daa282b4-6d69-488c-a1a4-b230c30dcc74\",\"platform\":\"instagram\",\"content_text\":\"Comparaison factuelle des options de déploiement pour la cybersécurité en environnement local #climat\",\"lang\":\"fr\",\"timestamp\":\"2026-12-19T13:32:02Z\",\"is_viral_event\":false,\"hashtags\":[\"climat\"],\"sentiment_truth\":\"neutral\"}"
+    },
+    "comments": {
+      "rows": 10190,
+      "columns": [
+        "raw_json",
+        "kafka_key",
+        "kafka_topic",
+        "kafka_partition",
+        "kafka_offset",
+        "kafka_timestamp",
+        "platform",
+        "ingestion_date"
+      ],
+      "snapshots": 1,
+      "last_operation": "append",
+      "by_platform": {
+        "instagram": 3055,
+        "reddit": 1075,
+        "tiktok": 2891,
+        "x": 3169
+      },
+      "ingestion_dates": [
+        "2026-12-27"
+      ],
+      "sample_raw_json": "{\"comment_id\":\"fa9fb542-f3bc-446e-b067-3554a50ff887\",\"post_id\":\"78360477-db39-4550-b210-3c491d4ff1c8\",\"user_id\":\"35078c5d-cb62-45b6-9342-3b4f8add06f9\",\"platform\":\"instagram\",\"text\":\"Totalement d'accord, super retour !\",\"created_at\":\"2026-12-23T19:42:54Z\"}"
+    },
+    "reactions": {
+      "rows": 40708,
+      "columns": [
+        "raw_json",
+        "kafka_key",
+        "kafka_topic",
+        "kafka_partition",
+        "kafka_offset",
+        "kafka_timestamp",
+        "platform",
+        "ingestion_date"
+      ],
+      "snapshots": 1,
+      "last_operation": "append",
+      "by_platform": {
+        "instagram": 12296,
+        "reddit": 4298,
+        "tiktok": 11655,
+        "x": 12459
+      },
+      "ingestion_dates": [
+        "2026-12-27"
+      ],
+      "sample_raw_json": "{\"reaction_id\":\"1ebcc1b5-ab60-49aa-ab4b-42bc96bf61af\",\"post_id\":\"6be13e78-568a-420d-8843-280a07aca3fe\",\"user_id\":\"c68da4b2-f613-4da0-96f4-01e5c1e9c4fa\",\"platform\":\"reddit\",\"reaction_type\":\"like\",\"created_at\":\"2026-12-17T23:28:40Z\"}"
+    },
+    "shares": {
+      "rows": 8186,
+      "columns": [
+        "raw_json",
+        "kafka_key",
+        "kafka_topic",
+        "kafka_partition",
+        "kafka_offset",
+        "kafka_timestamp",
+        "platform",
+        "ingestion_date"
+      ],
+      "snapshots": 1,
+      "last_operation": "append",
+      "by_platform": {
+        "instagram": 2510,
+        "reddit": 873,
+        "tiktok": 2296,
+        "x": 2507
+      },
+      "ingestion_dates": [
+        "2026-12-27"
+      ],
+      "sample_raw_json": "{\"share_id\":\"ff11ab09-0984-4698-b5ee-8e4d108affe9\",\"post_id\":\"6fa1c232-7eec-4c53-8f1b-6490bec51040\",\"user_id\":\"500d92a7-ad40-4244-8d35-66ef5c370739\",\"platform\":\"instagram\",\"target_channel\":\"feed\",\"created_at\":\"2026-12-15T20:09:50Z\"}"
+    }
+  },
+  "total_rows_all_tables": 70119
+}
+
+3. PLAN B (REPLI BATCH DIRECT JSONL -> MINIO PARQUET PARTITIONNE)
+26/12/27 18:47:25 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+{
+  "task": "SOC-11",
+  "mode": "batch_fallback_parquet",
+  "ingestion_date": "2026-12-27",
+  "total_rows": 70119,
+  "total_elapsed_seconds": 12.38,
+  "outputs": [
+    {
+      "entity": "hashtags",
+      "source": "/opt/data/generated/dev/hashtags.jsonl",
+      "parquet_path": "s3a://bronze/batch_fallback/hashtags",
+      "rows": 35,
+      "elapsed_seconds": 6.467
+    },
+    {
+      "entity": "users",
+      "source": "/opt/data/generated/dev/users.jsonl",
+      "parquet_path": "s3a://bronze/batch_fallback/users",
+      "rows": 1000,
+      "elapsed_seconds": 1.105
+    },
+    {
+      "entity": "posts",
+      "source": "/opt/data/generated/dev/posts.jsonl",
+      "parquet_path": "s3a://bronze/batch_fallback/posts",
+      "rows": 10000,
+      "elapsed_seconds": 1.035
+    },
+    {
+      "entity": "comments",
+      "source": "/opt/data/generated/dev/comments.jsonl",
+      "parquet_path": "s3a://bronze/batch_fallback/comments",
+      "rows": 10190,
+      "elapsed_seconds": 0.901
+    },
+    {
+      "entity": "reactions",
+      "source": "/opt/data/generated/dev/reactions.jsonl",
+      "parquet_path": "s3a://bronze/batch_fallback/reactions",
+      "rows": 40708,
+      "elapsed_seconds": 1.943
+    },
+    {
+      "entity": "shares",
+      "source": "/opt/data/generated/dev/shares.jsonl",
+      "parquet_path": "s3a://bronze/batch_fallback/shares",
+      "rows": 8186,
+      "elapsed_seconds": 0.708
+    }
+  ]
+}
+
+4. CATALOGUE JDBC POSTGRESQL (iceberg_catalog)
+ table_namespace | table_name 
+-----------------+------------
+ bronze          | comments
+ bronze          | hashtags
+ bronze          | posts
+ bronze          | reactions
+ bronze          | shares
+ bronze          | users
+(6 rows)
+
+
+5. CONTENU MINIO (bronze/ & iceberg-warehouse/)
+[2026-12-27 18:47:33 UTC]     0B batch_fallback/
+[2026-12-27 18:47:33 UTC]     0B comments/
+[2026-12-27 18:47:33 UTC]     0B hashtags/
+[2026-12-27 18:47:33 UTC]     0B posts/
+[2026-12-27 18:47:33 UTC]     0B reactions/
+[2026-12-27 18:47:33 UTC]     0B shares/
+[2026-12-27 18:47:33 UTC]     0B users/
+[2026-12-27 18:47:33 UTC]     0B comments/
+[2026-12-27 18:47:33 UTC]     0B hashtags/
+[2026-12-27 18:47:33 UTC]     0B posts/
+[2026-12-27 18:47:33 UTC]     0B reactions/
+[2026-12-27 18:47:33 UTC]     0B shares/
+[2026-12-27 18:47:33 UTC]     0B users/
