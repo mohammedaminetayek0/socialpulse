@@ -1,0 +1,6 @@
+transformers
+torch
+sentencepiece
+protobuf
+pandas
+scikit-learn

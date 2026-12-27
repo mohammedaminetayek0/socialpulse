@@ -1,0 +1,31 @@
+==================================================================
+SOCIALPULSE : RAPPORT DE VERIFICATION TICKET SOC-9
+Tache : J3 - Environnement NLP & jeu de test annote
+Evaluation : executee par M. A. Tayek (Windows, Python 3.12)
+==================================================================
+
+1. JEU DE TEST
+600 posts, 100 par langue (fr, en) et par sentiment
+Validation contracts/post.schema.json : OK (600/600)
+Source : generateur SOC-6, profil dev, seed 42
+
+2. ENVIRONNEMENT NLP : OK
+Modele : cardiffnlp/twitter-xlm-roberta-base-sentiment (sans reentrainement)
+
+3. RESULTATS
+Perimetre  Posts  Accuracy  Precision  Recall  F1 (macro)
+global       600     0.980      0.981   0.980       0.980
+en           300     1.000      1.000   1.000       1.000
+fr           300     0.960      0.963   0.960       0.960
+
+Matrice de confusion globale (lignes = verite, colonnes = prediction)
+            negative  neutral  positive
+negative         198        0         2
+neutral            2      190         8
+positive           0        0       200
+
+Erreurs : 12 sur 600, toutes sur des posts en francais
+
+4. LIMITES
+Textes issus de phrases types et annotation produite par le generateur.
+Ces scores ne sont pas representatifs de vrais reseaux sociaux.

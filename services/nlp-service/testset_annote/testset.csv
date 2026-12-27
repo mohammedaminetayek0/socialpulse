@@ -1,0 +1,601 @@
+﻿post_id,platform,lang,content_text,sentiment_truth
+9b66dc6b-7e2a-4343-8a76-f1da0c663c65,instagram,en,Disappointed by breaking connector bugs after upgrading Apache Kafka #python #ingenieur,negative
+dab814f0-a325-44d6-91b1-cd0be2f4ae23,x,en,"Too much instability with Apache Kafka this week, hoping for a quick patch #techmaroc #postgresql #rabat",negative
+b0b478d0-0f28-40da-b9de-9055454cb16d,x,en,"Too much instability with Star Schema warehousing this week, hoping for a quick patch #rabat",negative
+e5fe9ce5-7317-4c5e-819c-f4e1b1469bb9,instagram,en,Disappointed by breaking connector bugs after upgrading generative AI #casablanca #python,negative
+3daa2450-99a7-4583-8b97-5ceb418532d1,instagram,en,Really struggling with memory overhead on real-time analytics under heavy batch loads #rabat #techmaroc,negative
+290691fc-8d98-4d28-8d6b-d3e284154256,instagram,en,"Too much instability with PostgreSQL this week, hoping for a quick patch #startupmaroc",negative
+66e3db74-d923-43c2-b992-05c0e426b5ad,tiktok,en,Frustrating outage caused by data quality testing today — several jobs timed out #opensource #nlp,negative
+01aadb80-0040-4b20-b946-ad23c098e2b4,tiktok,en,Latency spiked badly on sentiment analysis and debugging the logs took way too long #rabat #camembert,negative
+61f05186-5a6c-4f6d-8791-283f9ca686e3,reddit,en,Hard to recommend Docker Compose when local setup fails silently with poor docs #techmaroc #machinelearning #dataengineering,negative
+7f69ceb9-ff44-4189-9009-acaaec8a1e86,tiktok,en,Really struggling with memory overhead on data engineering best practices under heavy batch loads #rabat #digitalisation #rabattech,negative
+2eb1a210-e518-4fb5-8e2a-c211f4b9f9bf,reddit,en,TRENDING NOW: Disappointed by breaking connector bugs after upgrading Streamlit dashboards #cloudoutage #cybersecurite,negative
+0cd65d01-7ce2-4ebe-bfdd-537e3319475d,reddit,en,Frustrating outage caused by modern ETL today — several jobs timed out #dataengineering,negative
+6e15dbcc-6b7b-4de7-b9ae-ebe3dc7872ee,x,en,Really struggling with memory overhead on Docker Compose under heavy batch loads #ia2027 #emgrabat,negative
+dacb0d9f-8665-4d08-951a-9228c7d2ac19,tiktok,en,Frustrating outage caused by Docker Compose today — several jobs timed out #ingenieur #bigdata #football,negative
+72dca090-5d7b-4943-a228-963468a274a3,reddit,en,Really struggling with memory overhead on Star Schema warehousing under heavy batch loads #spark,negative
+b1491592-41b6-4680-85b5-0188efd5d072,x,en,Frustrating outage caused by cloud cybersecurity today — several jobs timed out #postgresql,negative
+b2c4bf13-63d3-460c-a4f6-784ac842c801,tiktok,en,Hard to recommend sentiment analysis when local setup fails silently with poor docs #docker #startupmaroc #rabat,negative
+20f04fa1-378f-4605-b1f0-5eb21a5b3994,reddit,en,Latency spiked badly on Apache Spark and debugging the logs took way too long #climat #streamlit,negative
+83a876cc-33b0-4657-a166-01ad14979eff,tiktok,en,Disappointed by breaking connector bugs after upgrading open-source tooling #emgrabat #camembert,negative
+8ee8c1e3-8e2d-4c93-a97d-5d83201ae2e3,instagram,en,Latency spiked badly on Medallion pipelines and debugging the logs took way too long #rabat #docker #football,negative
+7b5f0bad-26ae-4272-b6d0-e554d49d82b6,instagram,en,Frustrating outage caused by Star Schema warehousing today — several jobs timed out #dataengineering #rabat #cybersecurite,negative
+a0f0c304-083e-4d76-8a81-d00839f01230,x,en,Latency spiked badly on Docker Compose and debugging the logs took way too long #mobilite #devops,negative
+1f1d6fa9-62da-43be-a191-39ec81c23330,instagram,en,Disappointed by breaking connector bugs after upgrading modern ETL #minio #dataengineering #techmaroc,negative
+b2fdaa38-ae5e-41fc-9eee-5114823d269c,instagram,en,Blowing up across feeds: Hard to recommend open-source tooling when local setup fails silently with poor docs #techmaroc #rabattech #spark,negative
+d1968c7f-e647-4dd5-87b4-de4261d0ef4f,x,en,Latency spiked badly on modern ETL and debugging the logs took way too long #rabat #rabattech #python,negative
+25427d14-c349-463f-ab24-1f7c05acf9f0,tiktok,en,Hard to recommend generative AI when local setup fails silently with poor docs #techmaroc,negative
+271d5208-69c8-4dbb-9230-d4ae4804a28f,reddit,en,Hard to recommend cloud cybersecurity when local setup fails silently with poor docs #dataengineering,negative
+17edceb8-1739-4cff-8cc9-90524f52ddca,x,en,Really struggling with memory overhead on generative AI under heavy batch loads #machinelearning #opensource #python,negative
+754038e0-141a-4f65-ae06-112f4322d917,x,en,Frustrating outage caused by sentiment analysis today — several jobs timed out #opensource #rabat,negative
+5b11f558-42ab-4839-8b5d-c27283f26deb,instagram,en,"Too much instability with Apache Spark this week, hoping for a quick patch #bigdata",negative
+6e594cb7-4d48-4570-9766-87fcacf55885,instagram,en,Disappointed by breaking connector bugs after upgrading Lakehouse architectures #kubernetes,negative
+2c44888c-350b-4ad6-9380-7ba7c8e024f0,x,en,Hard to recommend PostgreSQL when local setup fails silently with poor docs #ingenieur,negative
+e3435895-66a4-49da-a3c6-258f296f5e9f,tiktok,en,Latency spiked badly on cloud cybersecurity and debugging the logs took way too long #minio #techmaroc,negative
+589e76b9-8ce7-4c29-bedd-2adc60a1cac0,tiktok,en,"Too much instability with Streamlit dashboards this week, hoping for a quick patch #startupmaroc #python #postgresql",negative
+832cd3e5-7231-4190-bd6f-501937d376b9,x,en,Latency spiked badly on real-time analytics and debugging the logs took way too long #devops,negative
+cb002182-392c-4a2d-9880-f8f01f90aaee,instagram,en,Hard to recommend Streamlit dashboards when local setup fails silently with poor docs #bigdata #techmaroc #camembert,negative
+6ffcc6e5-461e-44a3-b2fb-094a7d296f9c,reddit,en,Latency spiked badly on Streamlit dashboards and debugging the logs took way too long #python #devops #analytics,negative
+d7dff33b-4ba3-45fe-a61f-822521dd2e90,tiktok,en,Disappointed by breaking connector bugs after upgrading Star Schema warehousing #datawarehouse #rabat #ingenieur,negative
+95fadf3c-090a-4795-b493-3afbb1bf753a,instagram,en,Really struggling with memory overhead on sentiment analysis under heavy batch loads #python,negative
+bf047ab2-a9b5-40f6-8371-95e7e0713459,reddit,en,Hard to recommend Lakehouse architectures when local setup fails silently with poor docs #deeplearning,negative
+d3a44e2f-77be-4204-8f8a-360c8fb098f9,reddit,en,Disappointed by breaking connector bugs after upgrading sentiment analysis #deeplearning #rabat,negative
+fd255fda-dbd0-4445-9db9-5f3aa132fabd,x,en,"Too much instability with Docker Compose this week, hoping for a quick patch #cloudoutage #iceberg #deeplearning",negative
+00443b23-7a70-4336-be2d-3932b8a7f418,instagram,en,Latency spiked badly on XLM-RoBERTa and debugging the logs took way too long #fintech #python #opensource,negative
+e2d343db-fbfd-4c78-ba5a-78e7ce253b6d,x,en,Hard to recommend Apache Spark when local setup fails silently with poor docs #rabattech #devops #casablanca,negative
+2ad05b96-a121-4db5-9d01-5e726f4cf3d1,x,en,Disappointed by breaking connector bugs after upgrading Apache Iceberg #streamlit #startupmaroc,negative
+bd87ff11-21ca-4fcd-a3a2-f59c2a184cbc,instagram,en,Frustrating outage caused by Apache Iceberg today — several jobs timed out #opensource,negative
+4dbb5559-8c12-46ef-b1fa-b84d80dd8005,instagram,en,Hard to recommend data engineering best practices when local setup fails silently with poor docs #techmaroc #python #startupmaroc,negative
+7d336555-58f5-43f1-b6cb-34a093a95b96,x,en,TRENDING NOW: Frustrating outage caused by Lakehouse architectures today — several jobs timed out #cloudoutage #minio #python,negative
+4a196dcd-02d7-4b10-bb25-6850bd603ed4,tiktok,en,"Too much instability with Medallion pipelines this week, hoping for a quick patch #football",negative
+fac9dfee-9a56-49b9-a3de-194a73261a0b,reddit,en,"Too much instability with MinIO S3 this week, hoping for a quick patch #ingenieur #postgresql",negative
+f6c2c7be-4c09-4021-8299-cb289bd53714,tiktok,en,Latency spiked badly on generative AI and debugging the logs took way too long #ingenieur,negative
+d38b747b-21a6-4d89-ae97-360e94d84190,instagram,en,Blowing up across feeds: Hard to recommend Apache Kafka when local setup fails silently with poor docs #spark,negative
+8150106b-8e8b-4c2c-b177-d27703276be9,instagram,en,Hard to recommend XLM-RoBERTa when local setup fails silently with poor docs #cloudoutage #rabattech,negative
+4537afb0-f959-433e-bdef-5886d023c981,instagram,en,Latency spiked badly on data engineering best practices and debugging the logs took way too long #rabat #python #analytics,negative
+6fd7fd11-67d5-4bed-a726-1d2e4b85f65f,instagram,en,Hard to recommend real-time analytics when local setup fails silently with poor docs #opensource,negative
+077ec64e-0f2c-4147-b612-0622b0a54488,tiktok,en,Really struggling with memory overhead on Streamlit dashboards under heavy batch loads #opensource #python,negative
+6135f432-c1d2-48f9-9664-4d02ecc47eb3,tiktok,en,Latency spiked badly on data quality testing and debugging the logs took way too long #casablanca,negative
+d4f1ab83-8e79-449d-a3d7-04466455b842,reddit,en,Really struggling with memory overhead on MinIO S3 under heavy batch loads #analytics #ingenieur,negative
+8e417853-d3f9-4489-a2c2-8f4e87f3b67e,instagram,en,Disappointed by breaking connector bugs after upgrading Docker Compose #opensource #spark,negative
+adf16c12-652c-46f9-adaa-04616edc8a22,instagram,en,Really struggling with memory overhead on modern ETL under heavy batch loads #spark #ingenieur,negative
+eeb687c3-b8a6-4bf6-b3d5-4f3e635b36bd,x,en,Hard to recommend Apache Iceberg when local setup fails silently with poor docs #rabat #football,negative
+5adb805e-9744-4b57-90a0-4cf32ed9b343,x,en,"Too much instability with data engineering best practices this week, hoping for a quick patch #rabat #analytics",negative
+10328a49-8fe3-45b0-a15c-1f731c3780e0,x,en,Latency spiked badly on Apache Iceberg and debugging the logs took way too long #iceberg #techmaroc #rabat,negative
+efb2c37b-b693-4966-b7c0-01ef05a619ff,instagram,en,Really struggling with memory overhead on Apache Iceberg under heavy batch loads #dataengineering #bigdata,negative
+f83f1f6a-889a-425d-b813-250ed0721088,x,en,Really struggling with memory overhead on data quality testing under heavy batch loads #camembert #opensource,negative
+c4b41b40-4f3c-4320-87eb-16672060e2d7,reddit,en,Latency spiked badly on open-source tooling and debugging the logs took way too long #ingenieur #rabat #botola,negative
+63993442-0552-48e9-905e-9bd0be1034ed,x,en,Frustrating outage caused by Lakehouse architectures today — several jobs timed out #opensource,negative
+51d9d2b1-4182-4f26-b835-e9e4058d7c19,instagram,en,Live update: Latency spiked badly on Apache Iceberg and debugging the logs took way too long #cybersecurite #football,negative
+62d85378-8c84-4b87-9052-47cc808d21ad,x,en,Really struggling with memory overhead on Lakehouse architectures under heavy batch loads #startupmaroc,negative
+72272f23-bc20-43f9-b557-2fca99033e63,tiktok,en,Disappointed by breaking connector bugs after upgrading PostgreSQL #bigdata,negative
+05158c96-c952-4291-83d2-b28ec8fa91ce,reddit,en,Disappointed by breaking connector bugs after upgrading Apache Spark #devops,negative
+ee4ceb4e-675f-49ec-a964-ff0807c58bf9,x,en,Frustrating outage caused by open-source tooling today — several jobs timed out #rabat #deeplearning #kubernetes,negative
+659bcb7b-af03-4e4c-997e-154b3b782371,instagram,en,Disappointed by breaking connector bugs after upgrading real-time analytics #dataengineering #casablanca #rabat,negative
+819cea5f-51fd-4598-a31f-e70219d27667,tiktok,en,Hard to recommend modern ETL when local setup fails silently with poor docs #botola #techmaroc #kafka,negative
+335d2323-3e96-4abd-a6c0-87f118dafcff,x,en,Really struggling with memory overhead on open-source tooling under heavy batch loads #casablanca #climat,negative
+5c7f9aef-3403-4fdf-a28b-40c6852f88aa,tiktok,en,Frustrating outage caused by Medallion pipelines today — several jobs timed out #dataengineering #climat #techmaroc,negative
+b65692ab-aa6e-4852-beb3-2f4aa2ea36eb,instagram,en,Really struggling with memory overhead on Medallion pipelines under heavy batch loads #analytics,negative
+d3df3da4-a5d2-41c3-bde8-69b4827dd561,x,en,Really struggling with memory overhead on Apache Kafka under heavy batch loads #rabat,negative
+b53b0ae7-3bb6-4b8e-81ba-476d224efb42,x,en,Frustrating outage caused by Apache Kafka today — several jobs timed out #rabat #football #camembert,negative
+18721d07-59c6-4513-bedf-54200bb24ae4,tiktok,en,Live update: Disappointed by breaking connector bugs after upgrading generative AI #cybersecurite #cloudoutage #dataengineering,negative
+fc7cf52f-c270-4504-91e9-a0d3be78b2b4,reddit,en,"Too much instability with XLM-RoBERTa this week, hoping for a quick patch #opensource",negative
+733cbb95-ebde-4af9-a1cd-cd0c36bd822c,instagram,en,Frustrating outage caused by generative AI today — several jobs timed out #dataengineering #football #ingenieur,negative
+113088a9-973a-4204-afa7-a5896a01f025,instagram,en,TRENDING NOW: Really struggling with memory overhead on MinIO S3 under heavy batch loads #devops,negative
+1d8385f3-33f8-4f8c-8f0b-6127b166681c,instagram,en,"Too much instability with modern ETL this week, hoping for a quick patch #analytics #casablanca",negative
+f4e60453-db44-4c9e-b0b3-798d494c85f7,instagram,en,Hard to recommend Star Schema warehousing when local setup fails silently with poor docs #rabat,negative
+8f0502c5-d66a-464b-8455-1ac1ce3d9392,tiktok,en,Frustrating outage caused by MinIO S3 today — several jobs timed out #techmaroc #bigdata #analytics,negative
+c13933b1-60e7-454d-9126-c77de757005f,reddit,en,"Too much instability with cloud cybersecurity this week, hoping for a quick patch #emgrabat #digitalisation #rabat",negative
+0da4a0d1-f2ab-4903-b44f-05ed3c1fa29e,tiktok,en,Disappointed by breaking connector bugs after upgrading Medallion pipelines #streamlit #kubernetes #techmaroc,negative
+153d2c6b-1790-434b-8b32-36d6408d5212,reddit,en,Latency spiked badly on MinIO S3 and debugging the logs took way too long #techmaroc,negative
+789e990d-d6ea-4494-ab53-e5136ab45c8c,tiktok,en,Frustrating outage caused by Apache Spark today — several jobs timed out #rabat,negative
+1d1dd3c8-1fb7-42cd-8111-fe6f7ae4d9cc,instagram,en,Disappointed by breaking connector bugs after upgrading XLM-RoBERTa #iceberg,negative
+a36054c6-00c6-4f57-b7c5-540a3fa0a14a,x,en,Frustrating outage caused by PostgreSQL today — several jobs timed out #rabat,negative
+6f698457-9bde-465d-8ef2-627d96e81397,tiktok,en,Breaking discussion — Latency spiked badly on MinIO S3 and debugging the logs took way too long #ia2027 #kafka,negative
+2a72b033-2273-4684-abb6-f92261cadf6b,x,en,Disappointed by breaking connector bugs after upgrading MinIO S3 #football #ingenieur,negative
+5815f7f1-9b67-4374-9f31-5efd10e1fb5a,tiktok,en,"Too much instability with data quality testing this week, hoping for a quick patch #python #climat #cybersecurite",negative
+1dd17dbd-0910-4b47-8b43-74baec475eed,x,en,Disappointed by breaking connector bugs after upgrading cloud cybersecurity #rabat,negative
+a2c7bb50-78c1-4d5e-a355-5d20e1c3c31d,instagram,en,"Too much instability with generative AI this week, hoping for a quick patch #python #ingenieur #cybersecurite",negative
+e05dfbdc-0052-49cc-a828-bb223e69e129,instagram,en,Disappointed by breaking connector bugs after upgrading Streamlit dashboards #rabattech,negative
+9509053d-d285-4e5c-834e-86f705bb0e90,instagram,en,Latency spiked badly on Apache Kafka and debugging the logs took way too long #fintech #techmaroc,negative
+74fad72b-d0e2-44e0-9e52-c2c8b500b606,x,en,Latency spiked badly on Star Schema warehousing and debugging the logs took way too long #rabat,negative
+2d828a37-9438-4cf8-8228-ead2c0f54d3a,instagram,en,Anyone comparing architectures built around sentiment analysis right now? #startupmaroc,neutral
+aefbe3b3-f7d7-45c0-a3fb-7b87a7a3bc7a,tiktok,en,Sharing quick technical notes on setting up open-source tooling in a local lab #techmaroc,neutral
+abc5a6cb-129c-469f-ae81-9be350c8b8d9,instagram,en,New release notes published for Streamlit dashboards with updated configuration defaults #techmaroc #minio #docker,neutral
+d4fc11a5-638d-4e48-920f-70c2b0f74249,instagram,en,Scheduled maintenance check for the Apache Spark container later today #opensource,neutral
+c6986ade-5da0-4d0a-9616-a8e5efd3fcc8,x,en,Anyone comparing architectures built around Medallion pipelines right now? #python,neutral
+f02cddd2-81a7-4180-84e0-a18835aaa1ea,x,en,New release notes published for Apache Kafka with updated configuration defaults #bigdata,neutral
+41346c88-0302-4ca9-8e79-9a3604721153,tiktok,en,Sharing quick technical notes on setting up Star Schema warehousing in a local lab #techmaroc #opensource #rabat,neutral
+c4f61505-25b2-41f6-8c5e-a66c98a3fdc2,x,en,Weekly engineering digest covering Docker Compose and dimensional modeling #iceberg,neutral
+eb45c968-0e4b-49c1-a23a-8d84370cc3b0,x,en,New release notes published for real-time analytics with updated configuration defaults #dataengineering #emgrabat #rabat,neutral
+50e79079-1809-42f6-8f18-383a7f3eb240,x,en,New release notes published for MinIO S3 with updated configuration defaults #techmaroc,neutral
+7583bd18-48ee-4460-8b40-11c11c5e230f,reddit,en,Sharing quick technical notes on setting up Apache Kafka in a local lab #opensource,neutral
+ff21fb09-3313-46b7-a09e-b0c644d4d82c,tiktok,en,Anyone comparing architectures built around Apache Spark right now? #dataengineering,neutral
+b6d6e920-5a87-4212-b988-16f2e5d23d41,tiktok,en,Sharing quick technical notes on setting up sentiment analysis in a local lab #python,neutral
+91414acf-9d2d-4e00-a7e0-3f05f2cc1ffd,x,en,New release notes published for data engineering best practices with updated configuration defaults #kafka #rabat,neutral
+ca1cafd2-8f41-4bde-a2a5-1ad84666f58d,tiktok,en,Sharing quick technical notes on setting up Apache Iceberg in a local lab #spark #docker,neutral
+a6c2b43a-aff0-40a8-b7e2-126e48e27413,x,en,Benchmark update for Medallion pipelines: baseline metrics are now queued for review #rabat,neutral
+50b4f4fa-7cb7-4a85-baad-793e26a05e9d,instagram,en,Scheduled maintenance check for the open-source tooling container later today #digitalisation #kafka #bigdata,neutral
+42a38d04-1692-4537-a0fe-1dc8ae0b9c3e,instagram,en,Benchmark update for MinIO S3: baseline metrics are now queued for review #casablanca #camembert,neutral
+6dea4a41-f846-4119-a83b-8a6bb07cd1c9,instagram,en,Anyone comparing architectures built around open-source tooling right now? #datawarehouse #startupmaroc,neutral
+58aa12dc-7162-43d5-807b-499845f438fa,tiktok,en,Benchmark update for Docker Compose: baseline metrics are now queued for review #opensource #rabattech,neutral
+982adac8-006a-4215-8d31-83764ac436fa,x,en,New release notes published for data quality testing with updated configuration defaults #ia2027,neutral
+c17e09cb-50e9-436e-997d-e8b1d61b14dd,tiktok,en,Breaking discussion — Scheduled maintenance check for the XLM-RoBERTa container later today #rabattech #emgrabat #datawarehouse,neutral
+b90f361d-de8d-4af5-bf5c-1bc4d47b55ce,instagram,en,Anyone comparing architectures built around Apache Kafka right now? #postgresql,neutral
+aa33d95b-1801-4a1d-88d0-4b3b7a521e55,x,en,Weekly engineering digest covering Star Schema warehousing and dimensional modeling #rabat #casablanca,neutral
+95c4e8ff-27dc-4350-90a0-5774f2d9f406,x,en,Sharing quick technical notes on setting up Streamlit dashboards in a local lab #ingenieur #kubernetes,neutral
+c5156bb7-7b3d-462d-a910-91a112abd47e,x,en,Breaking discussion — New release notes published for modern ETL with updated configuration defaults #cybersecurite,neutral
+ba3ab69d-3fc4-420b-88c6-7ec32cfc8075,x,en,Anyone comparing architectures built around cloud cybersecurity right now? #techmaroc #cybersecurite,neutral
+080e09dd-2ff8-40d0-b534-dc34e68bea34,x,en,Sharing quick technical notes on setting up Lakehouse architectures in a local lab #python #opensource,neutral
+03ff41d0-e1fe-4291-b7f0-14885b2ec13d,instagram,en,Benchmark update for modern ETL: baseline metrics are now queued for review #botola,neutral
+ed8c24b2-d58f-4a8a-9e79-a387c1e464fb,instagram,en,Sharing quick technical notes on setting up XLM-RoBERTa in a local lab #climat #emgrabat,neutral
+96136479-d739-4904-bd1c-dbc889f0d60a,tiktok,en,Scheduled maintenance check for the PostgreSQL container later today #python,neutral
+5b3cf9c5-7b7b-4dc5-af45-31dcac9b1b56,x,en,Sharing quick technical notes on setting up real-time analytics in a local lab #cloudoutage #techmaroc,neutral
+3dde3337-5309-4a11-86f7-86a7f69383cf,tiktok,en,Anyone comparing architectures built around Docker Compose right now? #rabat #camembert #football,neutral
+bda8a773-8493-4cb0-b8ee-2581702ae3c2,reddit,en,New release notes published for modern ETL with updated configuration defaults #emgrabat #techmaroc #python,neutral
+c38632fe-8da7-4495-b9ac-5e1697706f7c,tiktok,en,New release notes published for XLM-RoBERTa with updated configuration defaults #spark #rabat,neutral
+d23469cf-226b-4f8c-841f-25b98052462f,instagram,en,Sharing quick technical notes on setting up generative AI in a local lab #cybersecurite #startupmaroc,neutral
+5daeb8ab-f25b-4e3f-b721-c57a13a60486,x,en,Scheduled maintenance check for the MinIO S3 container later today #techmaroc #emgrabat #postgresql,neutral
+926120dd-e007-4754-bb8d-d10224b00414,tiktok,en,Benchmark update for data engineering best practices: baseline metrics are now queued for review #dataengineering,neutral
+3c7994a5-7141-4b01-835e-26825209a7cc,reddit,en,Scheduled maintenance check for the Medallion pipelines container later today #rabat #ingenieur #opensource,neutral
+3572a97c-d7ca-4421-8cf1-98e3eb1c6feb,x,en,Weekly engineering digest covering modern ETL and dimensional modeling #cloudoutage #bigdata,neutral
+68056a17-1d36-4265-a110-36cb55de2457,instagram,en,Benchmark update for PostgreSQL: baseline metrics are now queued for review #techmaroc #rabat #casablanca,neutral
+c972271a-b965-4a7f-8f7a-d62cbda3fde6,tiktok,en,Weekly engineering digest covering generative AI and dimensional modeling #climat #spark #techmaroc,neutral
+6f7b4d2c-6841-4551-bc2d-bf2ff7b98b53,tiktok,en,Sharing quick technical notes on setting up data engineering best practices in a local lab #iceberg #analytics,neutral
+a6f8a5ac-c30d-4fb5-b775-6059d298404d,instagram,en,Weekly engineering digest covering Apache Iceberg and dimensional modeling #python,neutral
+677862ae-6ea9-433d-b3eb-145cc5de66d6,x,en,New release notes published for Apache Iceberg with updated configuration defaults #ingenieur #python #deeplearning,neutral
+bf124f55-6daf-4f42-a1c2-9760d8058b9a,instagram,en,Sharing quick technical notes on setting up data quality testing in a local lab #docker,neutral
+aadd6cd2-6a84-4d26-8e87-a7b27d4da87b,reddit,en,Anyone comparing architectures built around PostgreSQL right now? #postgresql #dataengineering,neutral
+39dff284-8674-46de-bf09-c3029512f432,x,en,Weekly engineering digest covering data engineering best practices and dimensional modeling #iceberg #football,neutral
+5b14ac87-2128-4bf8-820c-337716c985c3,x,en,Anyone comparing architectures built around modern ETL right now? #camembert #techmaroc,neutral
+58b55756-9003-44a8-ad4c-b1969aab699e,x,en,Scheduled maintenance check for the Lakehouse architectures container later today #analytics,neutral
+e13676e5-1201-41c5-8534-65b63e49d3fa,x,en,Scheduled maintenance check for the Streamlit dashboards container later today #devops #digitalisation #ingenieur,neutral
+dfb2e867-832f-4ebb-a64e-bd34e50ed70d,tiktok,en,Anyone comparing architectures built around data quality testing right now? #rabat #bigdata,neutral
+cb679e23-f1e3-44f8-9cae-5213dcb1722a,tiktok,en,Weekly engineering digest covering cloud cybersecurity and dimensional modeling #rabat #devops #dataengineering,neutral
+2a5e21d8-0ab0-49d1-8bba-529f3c09cd87,tiktok,en,Anyone comparing architectures built around Star Schema warehousing right now? #analytics #opensource #dataengineering,neutral
+62a37e90-b97c-42da-bba2-7ffdce2b2822,tiktok,en,New release notes published for open-source tooling with updated configuration defaults #techmaroc #streamlit,neutral
+e386f348-b2d7-4a42-a37e-fd17e8ebafa2,reddit,en,Scheduled maintenance check for the Apache Kafka container later today #dataengineering #streamlit,neutral
+f019eca2-b54f-4e0b-934b-3dbb7a14330b,instagram,en,Weekly engineering digest covering MinIO S3 and dimensional modeling #rabat #analytics #python,neutral
+345abbc9-cdc7-4ea3-8f5e-ed862620c92b,tiktok,en,Anyone comparing architectures built around data engineering best practices right now? #deeplearning,neutral
+1cc2b0be-4bac-4ca0-b08f-8a95018b38e8,reddit,en,Live update: Benchmark update for PostgreSQL: baseline metrics are now queued for review #devops #dataengineering #opensource,neutral
+0d4ec4b9-3181-4635-af87-b559c623e20c,tiktok,en,Scheduled maintenance check for the sentiment analysis container later today #analytics #rabat #cloudoutage,neutral
+da473158-5109-4200-9aa0-71c7f5af53bb,tiktok,en,Sharing quick technical notes on setting up Medallion pipelines in a local lab #python #opensource,neutral
+8ad5886d-b7b4-4114-886e-839b77d7745c,reddit,en,Benchmark update for XLM-RoBERTa: baseline metrics are now queued for review #analytics,neutral
+f7bff429-a641-4f79-ab21-68f1332aba47,tiktok,en,Anyone comparing architectures built around real-time analytics right now? #ingenieur #rabat,neutral
+df42eabd-604f-4c8d-961a-9968230a37e5,reddit,en,Benchmark update for Apache Spark: baseline metrics are now queued for review #python #startupmaroc,neutral
+721233b4-8319-4a3a-ba77-afe9a7a4fab5,instagram,en,New release notes published for PostgreSQL with updated configuration defaults #spark #techmaroc,neutral
+89f9c43e-6b07-4c79-bbe4-3aa78c58fff0,x,en,Scheduled maintenance check for the modern ETL container later today #rabat,neutral
+d6e664bf-8d77-4343-9e81-937b829844c9,x,en,Weekly engineering digest covering Apache Spark and dimensional modeling #analytics #rabat,neutral
+aef0178a-1891-4c7a-95cf-ec2319696790,tiktok,en,Blowing up across feeds: Scheduled maintenance check for the Star Schema warehousing container later today #bigdata,neutral
+7b77870f-c83a-477f-8401-a9abe7386302,x,en,Benchmark update for real-time analytics: baseline metrics are now queued for review #devops,neutral
+bbf3b4d0-7943-4b0f-b15e-3421e8e318ea,reddit,en,Weekly engineering digest covering Streamlit dashboards and dimensional modeling #digitalisation #bigdata,neutral
+f0d22be0-71d2-4d8a-b69a-e79ff2ab2697,x,en,New release notes published for Star Schema warehousing with updated configuration defaults #dataengineering #techmaroc,neutral
+a7974331-93d9-4a3f-977f-ad8fae415165,tiktok,en,TRENDING NOW: Weekly engineering digest covering cloud cybersecurity and dimensional modeling #ia2027 #techmaroc #streamlit,neutral
+610e242e-1cc6-46ab-bb4b-e0044274850c,tiktok,en,Anyone comparing architectures built around Apache Iceberg right now? #botola,neutral
+9795596e-874c-42a8-8903-2dc09fd505e3,x,en,Sharing quick technical notes on setting up MinIO S3 in a local lab #emgrabat #cybersecurite #cloudoutage,neutral
+9432b7c9-e437-4125-95d4-d79ae0f5c703,x,en,Scheduled maintenance check for the data quality testing container later today #startupmaroc #python,neutral
+59b93d8c-9221-46e4-a965-bdf74666ec60,tiktok,en,Scheduled maintenance check for the XLM-RoBERTa container later today #football #cybersecurite,neutral
+d66b2572-9ff5-49ab-afc2-eaa7e4adbcd8,tiktok,en,Live update: Sharing quick technical notes on setting up data engineering best practices in a local lab #techmaroc #botola,neutral
+bf3c731b-f86d-4a0d-9aed-1a2b70a4d16c,x,en,Weekly engineering digest covering Medallion pipelines and dimensional modeling #postgresql,neutral
+7d3f4df1-916d-4482-af44-71e87ca4d84a,x,en,Sharing quick technical notes on setting up Apache Spark in a local lab #opensource #rabat #camembert,neutral
+6be13e78-568a-420d-8843-280a07aca3fe,reddit,en,Scheduled maintenance check for the Docker Compose container later today #cybersecurite #startupmaroc,neutral
+d1bfa7e1-5aae-4047-8cb3-d169d3c640bb,tiktok,en,Weekly engineering digest covering real-time analytics and dimensional modeling #analytics,neutral
+65cf7a34-165f-404a-9586-73a3c9f1c0d7,instagram,en,Live update: Benchmark update for open-source tooling: baseline metrics are now queued for review #rabattech #iceberg #rabat,neutral
+7f5ac17a-a926-450e-9995-e5f44c8545c1,tiktok,en,Scheduled maintenance check for the real-time analytics container later today #dataengineering #rabat #techmaroc,neutral
+e160352e-b05a-44ca-a827-3de18104148e,x,en,Weekly engineering digest covering sentiment analysis and dimensional modeling #casablanca,neutral
+71e82409-2b10-41e3-9c95-1c8cc8f637e1,tiktok,en,Scheduled maintenance check for the Apache Iceberg container later today #techmaroc #ingenieur #casablanca,neutral
+e50f887b-4ca1-4d1e-8f4d-e8d151d8acb1,tiktok,en,Benchmark update for Lakehouse architectures: baseline metrics are now queued for review #cybersecurite #football,neutral
+53aa4596-de80-43e4-a2c0-f06d7bb2de79,instagram,en,Scheduled maintenance check for the cloud cybersecurity container later today #analytics #rabat,neutral
+b4a8486c-3655-40ac-a86b-797ff832cee9,instagram,en,Benchmark update for Apache Kafka: baseline metrics are now queued for review #analytics #streamlit,neutral
+88c1c990-9a00-4c1c-b2c1-b2e1e33cea03,instagram,en,Scheduled maintenance check for the data engineering best practices container later today #cloudoutage,neutral
+8ee25180-9fb1-49a3-8a2f-2373f777c816,tiktok,en,Weekly engineering digest covering PostgreSQL and dimensional modeling #ingenieur,neutral
+8529e74f-7c48-43d9-96c6-0b3d0ef40214,x,en,Sharing quick technical notes on setting up Docker Compose in a local lab #rabat #ingenieur,neutral
+4d0b7b5a-0e33-4d81-a897-c1c6cec88e0d,instagram,en,Blowing up across feeds: Weekly engineering digest covering Lakehouse architectures and dimensional modeling #spark,neutral
+32ae5cb9-d457-4672-948b-e5484adb6da1,x,en,Live update: Scheduled maintenance check for the cloud cybersecurity container later today #rabattech #camembert,neutral
+4c10db39-7d21-4ec7-b0a7-53fd67d45400,instagram,en,Sharing quick technical notes on setting up modern ETL in a local lab #rabat #analytics,neutral
+85674e27-7a1e-4eae-a226-ca49d844ca3c,tiktok,en,Blowing up across feeds: Benchmark update for Apache Iceberg: baseline metrics are now queued for review #ia2027 #spark #bigdata,neutral
+009411a5-8a14-4ce9-9bf5-36db9a973535,instagram,en,Anyone comparing architectures built around Lakehouse architectures right now? #nlp,neutral
+a19a0559-af71-49b6-901d-ae432093b7e1,reddit,en,Blowing up across feeds: Sharing quick technical notes on setting up generative AI in a local lab #bigdata,neutral
+d510c2ff-1784-47a1-b26e-17e6a8c491cf,x,en,Sharing quick technical notes on setting up PostgreSQL in a local lab #startupmaroc #kubernetes #rabat,neutral
+5454e16a-699f-49e9-a592-f3b54845986d,tiktok,en,New release notes published for cloud cybersecurity with updated configuration defaults #datawarehouse,neutral
+341b3f0e-4430-42ea-950f-0a19e8a2ff42,x,en,New release notes published for Medallion pipelines with updated configuration defaults #rabat #python #emgrabat,neutral
+4a0e957f-9df6-49f1-afe5-0d74f8776d8a,instagram,en,"Huge win deploying open-source tooling in our analytics stack, productivity is soaring #digitalisation #cybersecurite",positive
+a4ac4cc4-57a6-426c-8073-aa561249d147,instagram,en,"Big shoutout to the team behind open-source tooling, an amazing open-source milestone #rabat",positive
+079786e9-badf-48c5-a656-3f41b07d2fe0,instagram,en,"Awesome walkthrough on data engineering best practices! Practical, clear, and super helpful #cybersecurite",positive
+ad9855fc-de0c-4c7c-9fdd-478906cc5126,tiktok,en,Seamless integration with data quality testing on Docker — worked like a charm #opensource,positive
+0a8021c8-fe8e-44ae-ae30-e71d29670d46,instagram,en,"Big shoutout to the team behind cloud cybersecurity, an amazing open-source milestone #ingenieur #opensource #rabat",positive
+2871167f-8e30-45f7-8cf9-6aa61307326e,tiktok,en,"Huge win deploying Apache Spark in our analytics stack, productivity is soaring #football #ingenieur",positive
+3d154071-34b2-498e-b437-7816d75cfde4,x,en,"Big shoutout to the team behind data engineering best practices, an amazing open-source milestone #techmaroc #climat #ingenieur",positive
+f79b245e-5e49-47de-a847-3bd79a308c58,instagram,en,Loving how smooth Apache Iceberg feels for large-scale data workflows #techmaroc,positive
+36304178-e433-47e5-b87e-76dec13ccd59,instagram,en,Really impressed with Apache Spark performance today — clean setup and great speed #datawarehouse #mobilite,positive
+b142282f-8f4e-4dd1-ab45-467f170b213b,reddit,en,"Huge win deploying modern ETL in our analytics stack, productivity is soaring #ingenieur #rabat #rabattech",positive
+25efcb64-8546-40b9-99fb-667ecfc327f6,x,en,Really impressed with sentiment analysis performance today — clean setup and great speed #datawarehouse #opensource #kafka,positive
+7d0f6440-6879-4cbf-a25d-e14542896070,tiktok,en,"Huge win deploying MinIO S3 in our analytics stack, productivity is soaring #opensource #devops #streamlit",positive
+497dd968-b4b6-4702-a11a-7d790da761fd,x,en,"Awesome walkthrough on PostgreSQL! Practical, clear, and super helpful #casablanca #devops",positive
+118aa359-c33e-4dd0-8dea-2371933bed25,x,en,Loving how smooth Apache Kafka feels for large-scale data workflows #minio #analytics #rabat,positive
+56a91a1f-9593-472a-b1b8-9e27bb72a5e5,x,en,"Big shoutout to the team behind Docker Compose, an amazing open-source milestone #botola #rabat #emgrabat",positive
+dfa89d6f-1fb8-40ec-b9bd-2ca13bb8eb67,tiktok,en,Seamless integration with real-time analytics on Docker — worked like a charm #python #kubernetes #rabat,positive
+2eb9c72a-cb38-47b1-9aac-7ac72ff4fa8a,reddit,en,Loving how smooth Medallion pipelines feels for large-scale data workflows #analytics,positive
+257bba8c-282e-48a2-813a-cfd5bdae84f7,x,en,Really impressed with data engineering best practices performance today — clean setup and great speed #botola #iceberg,positive
+020bf53b-dfbc-4770-a1fd-f942424d3469,x,en,Really impressed with cloud cybersecurity performance today — clean setup and great speed #minio #techmaroc,positive
+28a56ddc-4415-438f-91bc-fb2be7f2bb2c,instagram,en,Loving how smooth open-source tooling feels for large-scale data workflows #startupmaroc #cloudoutage #rabat,positive
+e7940b08-78e0-49ac-a79c-e2d1507c2d8d,tiktok,en,"Big shoutout to the team behind MinIO S3, an amazing open-source milestone #casablanca",positive
+c796b1fb-7e2c-4a73-addc-96fc8446a3c7,x,en,Seamless integration with PostgreSQL on Docker — worked like a charm #cybersecurite #dataengineering,positive
+aa7b73ff-e3c0-4125-b8c5-140954992a26,x,en,"Huge win deploying generative AI in our analytics stack, productivity is soaring #ingenieur #bigdata",positive
+1ba2f4ca-8740-4a4b-85a4-0315bfaa7755,tiktok,en,"Awesome walkthrough on MinIO S3! Practical, clear, and super helpful #rabat",positive
+c09403f2-43e5-402c-ab2a-c7714679d921,x,en,"Huge win deploying data engineering best practices in our analytics stack, productivity is soaring #python #bigdata",positive
+b0e9e147-32bd-48e1-bd17-41d939247256,instagram,en,"Awesome walkthrough on XLM-RoBERTa! Practical, clear, and super helpful #deeplearning #analytics",positive
+53ba0815-4430-40b9-a02e-047ab2267526,instagram,en,"Huge win deploying Medallion pipelines in our analytics stack, productivity is soaring #techmaroc",positive
+65a65491-f934-446e-9777-528eaea2c1a1,x,en,Loving how smooth Docker Compose feels for large-scale data workflows #kubernetes #nlp #techmaroc,positive
+8dd3d9de-959b-46a7-b033-0a6e1a8d9619,reddit,en,"Big shoutout to the team behind Streamlit dashboards, an amazing open-source milestone #opensource",positive
+5a4e92a4-42f1-46dc-9945-00574c13e137,tiktok,en,"Awesome walkthrough on cloud cybersecurity! Practical, clear, and super helpful #kafka",positive
+7e68d902-1806-44f6-8d0a-3a879f3a49cf,x,en,Seamless integration with XLM-RoBERTa on Docker — worked like a charm #dataengineering #football,positive
+f34ab83d-2f16-4f3d-85ba-ec786696dea0,tiktok,en,Loving how smooth data engineering best practices feels for large-scale data workflows #techmaroc,positive
+39757433-0b5e-4148-b1ab-471162794a6e,instagram,en,Loving how smooth Apache Spark feels for large-scale data workflows #spark,positive
+cc545012-92c7-43a0-96db-086dac54af27,reddit,en,Seamless integration with MinIO S3 on Docker — worked like a charm #rabat #techmaroc #cybersecurite,positive
+da26ec89-64b5-4f4e-8833-5cee48a05e4f,tiktok,en,Seamless integration with Streamlit dashboards on Docker — worked like a charm #devops,positive
+ad5a0110-4a90-4514-9f3d-007c698c970f,tiktok,en,Loving how smooth Streamlit dashboards feels for large-scale data workflows #ia2027 #cybersecurite,positive
+8a663e8d-1c2d-4563-884e-a86f72b2df15,instagram,en,"Awesome walkthrough on Apache Iceberg! Practical, clear, and super helpful #casablanca",positive
+63f682df-bfbd-4aa5-8afb-46c56965ad3d,x,en,Really impressed with Apache Iceberg performance today — clean setup and great speed #ingenieur #postgresql #rabat,positive
+5fb72099-839d-4774-9af7-a91c242fcaa4,reddit,en,Really impressed with Medallion pipelines performance today — clean setup and great speed #rabat,positive
+80957f2d-62ac-4bd4-9a50-aaa1ee5a8e77,x,en,"Huge win deploying Apache Iceberg in our analytics stack, productivity is soaring #rabat",positive
+d7b93d73-7455-4d86-b4c5-ec98b1751d57,instagram,en,Loving how smooth cloud cybersecurity feels for large-scale data workflows #cloudoutage,positive
+e12def58-4482-4852-889a-4ca481ef8162,reddit,en,"Huge win deploying cloud cybersecurity in our analytics stack, productivity is soaring #rabat #devops",positive
+5d0d072e-7383-45ed-92ff-eec1ce0fe7af,tiktok,en,Seamless integration with Docker Compose on Docker — worked like a charm #rabat,positive
+2f087570-3bdb-4c06-a489-42026b3df2a1,x,en,Seamless integration with data engineering best practices on Docker — worked like a charm #docker,positive
+dc87405c-b2f0-46d8-a9d9-3ce1f17ed840,instagram,en,"Awesome walkthrough on Docker Compose! Practical, clear, and super helpful #cybersecurite #bigdata #python",positive
+fed6d62d-ab16-4f5d-8dcc-967f9c148474,tiktok,en,"Big shoutout to the team behind Star Schema warehousing, an amazing open-source milestone #botola #rabat",positive
+2ebf3f1f-3fe8-4098-b2a9-9f446bbd3b4e,reddit,en,"Big shoutout to the team behind Apache Kafka, an amazing open-source milestone #casablanca #football #cloudoutage",positive
+e4675db4-fa99-452a-91ea-ac6c8cab8694,instagram,en,Really impressed with Lakehouse architectures performance today — clean setup and great speed #rabat #streamlit,positive
+4e00af93-3f14-45e1-975e-ee94306298fe,instagram,en,"Huge win deploying Star Schema warehousing in our analytics stack, productivity is soaring #docker #python #dataengineering",positive
+71cb2ed8-6f08-48ad-acf7-42c6d72d34b6,instagram,en,TRENDING NOW: Seamless integration with cloud cybersecurity on Docker — worked like a charm #emgrabat #analytics #postgresql,positive
+710dfe8d-0894-428e-b7f9-953e41a4107b,x,en,Loving how smooth Lakehouse architectures feels for large-scale data workflows #rabat,positive
+04f08bdf-4002-46fa-a5fd-4e8ce17d481e,instagram,en,Really impressed with open-source tooling performance today — clean setup and great speed #cybersecurite #rabat #opensource,positive
+9267e278-9bd7-49be-a265-eddaea02cc7d,instagram,en,Loving how smooth Star Schema warehousing feels for large-scale data workflows #bigdata #cloudoutage,positive
+6ece727a-a1c7-457a-9237-4a0341b895e0,tiktok,en,Loving how smooth MinIO S3 feels for large-scale data workflows #dataengineering,positive
+029f550e-6fd7-4975-b51f-c729123ae438,tiktok,en,"Big shoutout to the team behind generative AI, an amazing open-source milestone #cybersecurite #casablanca",positive
+a30eeb05-7e7b-4566-aca9-388a21cc0651,x,en,"Big shoutout to the team behind Apache Spark, an amazing open-source milestone #rabat",positive
+d188d48f-f6c8-41b5-b70f-9bf6a12cd3bb,tiktok,en,"Awesome walkthrough on sentiment analysis! Practical, clear, and super helpful #rabat #analytics",positive
+be3176a0-27c0-4cee-b6f9-c3ad96194fcc,tiktok,en,Really impressed with data quality testing performance today — clean setup and great speed #deeplearning #ingenieur #rabat,positive
+bc3941df-d8ee-41ef-9c09-1cf0589cba77,tiktok,en,"Awesome walkthrough on Star Schema warehousing! Practical, clear, and super helpful #rabat #opensource #techmaroc",positive
+d1c07f4a-f44e-4da3-b2a1-b93b4222726b,instagram,en,"Huge win deploying XLM-RoBERTa in our analytics stack, productivity is soaring #ingenieur #datawarehouse #techmaroc",positive
+e39e08fb-7616-4d89-8003-9014fd5bebbd,x,en,Seamless integration with Star Schema warehousing on Docker — worked like a charm #botola #machinelearning,positive
+eaa19c1a-f64a-4a5d-9c52-75512d11ebc9,tiktok,en,Loving how smooth modern ETL feels for large-scale data workflows #docker,positive
+8077c4f6-4d09-40a6-9aae-e4c1fc8526bf,tiktok,en,Seamless integration with Medallion pipelines on Docker — worked like a charm #python #techmaroc #opensource,positive
+0293a854-290b-4240-824e-5012db74e027,tiktok,en,Really impressed with Apache Kafka performance today — clean setup and great speed #analytics #rabat #devops,positive
+873b78c0-f746-461b-acff-0a081061cdc7,instagram,en,"Big shoutout to the team behind data quality testing, an amazing open-source milestone #opensource #minio",positive
+94f319ac-1938-4fc7-8224-91e981e02a64,tiktok,en,Seamless integration with Apache Kafka on Docker — worked like a charm #climat #rabat #minio,positive
+1c8a6354-d9f6-4a35-8da4-4a0e25804edf,instagram,en,Really impressed with MinIO S3 performance today — clean setup and great speed #emgrabat #digitalisation,positive
+187cc428-01c8-4c55-b5d6-7196a25f6026,instagram,en,"Big shoutout to the team behind Apache Iceberg, an amazing open-source milestone #camembert",positive
+e0742072-f6f6-4aad-8aa9-b89603140dab,instagram,en,"Huge win deploying sentiment analysis in our analytics stack, productivity is soaring #devops",positive
+ab16b1fd-14ca-428c-9336-eb2833ba1e1b,x,en,"Big shoutout to the team behind Lakehouse architectures, an amazing open-source milestone #rabat #techmaroc",positive
+9e83839d-0bb9-47ed-af09-3d554a06f82b,instagram,en,Really impressed with modern ETL performance today — clean setup and great speed #opensource,positive
+51265892-a48e-4a0f-91b6-940c7067409f,instagram,en,Really impressed with Star Schema warehousing performance today — clean setup and great speed #devops #streamlit,positive
+2ec7f4be-4966-4f4f-a989-74c11e848179,x,en,"Awesome walkthrough on Streamlit dashboards! Practical, clear, and super helpful #emgrabat #opensource #startupmaroc",positive
+5ca83b82-9717-4ace-a5be-5a9f381aeb4d,instagram,en,Loving how smooth XLM-RoBERTa feels for large-scale data workflows #kafka #kubernetes,positive
+5a2fd4a3-e475-4071-9e85-c0dcbf93ed8d,instagram,en,Seamless integration with open-source tooling on Docker — worked like a charm #casablanca #bigdata,positive
+7ea4f21d-e3f2-44df-b702-b97521adcd23,x,en,"Breaking discussion — Big shoutout to the team behind modern ETL, an amazing open-source milestone #bigdata",positive
+dc3c9c95-aed2-4945-9d02-38b457de52f6,x,en,Seamless integration with sentiment analysis on Docker — worked like a charm #rabat #devops #botola,positive
+9c5f50af-6a1e-4bf7-84ca-ab85cb08621f,reddit,en,"Awesome walkthrough on generative AI! Practical, clear, and super helpful #python #rabat",positive
+71e64566-c309-45fa-9a7e-4e9d822aa26f,instagram,en,"Big shoutout to the team behind real-time analytics, an amazing open-source milestone #football #python #bigdata",positive
+742044c5-54f6-402b-96f7-d6e59403420c,tiktok,en,"Huge win deploying PostgreSQL in our analytics stack, productivity is soaring #casablanca #postgresql",positive
+82ce4644-e9b8-46b4-96bb-bc2dcfd1c57d,x,en,"Big shoutout to the team behind modern ETL, an amazing open-source milestone #docker #opensource #ingenieur",positive
+7fa876b3-993a-46dd-85d0-582a39ec3690,instagram,en,Seamless integration with generative AI on Docker — worked like a charm #rabat,positive
+6bcca920-69cd-4716-8faa-dd5b84d5708b,x,en,"Awesome walkthrough on data quality testing! Practical, clear, and super helpful #bigdata",positive
+9da17db3-03b6-418d-b8e6-52fee17205de,tiktok,en,TRENDING NOW: Loving how smooth Lakehouse architectures feels for large-scale data workflows #spark #ingenieur #cybersecurite,positive
+538ef58e-19d5-4bd5-8c7b-722eaed2cd14,reddit,en,"Big shoutout to the team behind XLM-RoBERTa, an amazing open-source milestone #rabat #techmaroc #python",positive
+4d8e8fdb-954e-45fb-b62f-7bc2d9d5d66c,x,en,Really impressed with Streamlit dashboards performance today — clean setup and great speed #cybersecurite,positive
+4a541394-97e3-415d-80a4-ed5b20f57371,x,en,Seamless integration with cloud cybersecurity on Docker — worked like a charm #rabat #devops #ingenieur,positive
+039f20e9-9d29-45b7-8677-868a4a407976,tiktok,en,"Huge win deploying Apache Kafka in our analytics stack, productivity is soaring #rabat",positive
+30c33ba4-7c56-47d8-b336-f83e96452fff,tiktok,en,Loving how smooth data quality testing feels for large-scale data workflows #iceberg #cybersecurite,positive
+b7a7d1ba-c6e4-4494-9e31-7e803d56400b,tiktok,en,"Huge win deploying Docker Compose in our analytics stack, productivity is soaring #dataengineering",positive
+1acf55a4-923e-4beb-9e03-11e631c560f7,tiktok,en,"Blowing up across feeds: Huge win deploying Star Schema warehousing in our analytics stack, productivity is soaring #spark #techmaroc #cybersecurite",positive
+b3056af8-65da-44f1-9319-fa4d7e097451,tiktok,en,"Awesome walkthrough on Lakehouse architectures! Practical, clear, and super helpful #minio",positive
+0ee4a0f7-142c-4034-b21d-9a333fc25d67,tiktok,en,"Huge win deploying data quality testing in our analytics stack, productivity is soaring #football",positive
+444781be-237f-44da-8aa5-cdd37c5aa5dd,x,en,"Blowing up across feeds: Awesome walkthrough on PostgreSQL! Practical, clear, and super helpful #cloudoutage #rabat #python",positive
+b98c78ed-287c-4c14-9989-6731cbea7cc9,instagram,en,Really impressed with XLM-RoBERTa performance today — clean setup and great speed #techmaroc,positive
+126611ad-600c-418d-8418-42d84cff9985,reddit,en,Loving how smooth sentiment analysis feels for large-scale data workflows #postgresql #rabat #techmaroc,positive
+76af5875-d668-4668-9c72-2c55d80c6d2a,instagram,en,"Huge win deploying real-time analytics in our analytics stack, productivity is soaring #bigdata #streamlit #botola",positive
+fb7e6256-a4c9-46c8-86d7-9a322c69da1d,tiktok,en,Really impressed with real-time analytics performance today — clean setup and great speed #opensource,positive
+08728b55-c2e5-42c5-8732-ece82c2be64b,x,en,"Awesome walkthrough on Apache Kafka! Practical, clear, and super helpful #spark",positive
+9155bde5-0843-47c9-b173-388b69939b54,reddit,en,"Awesome walkthrough on modern ETL! Practical, clear, and super helpful #rabat #rabattech #cybersecurite",positive
+2a261d9f-f524-4e45-81fe-9c031c52e47b,tiktok,fr,Mauvaise expérience sur la cybersécurité : les connecteurs cassent après la mise à jour #dataengineering #machinelearning,negative
+c5f3aed2-6584-47c4-b780-cc9760ff6013,tiktok,fr,Mauvaise expérience sur les architectures Lakehouse : les connecteurs cassent après la mise à jour #digitalisation #football #devops,negative
+d01426d4-f43b-4627-aaee-37ac4195a84f,tiktok,fr,"Grosse lenteur et erreurs répétées sur Docker Compose, la latence devient problématique #python",negative
+4485e362-df61-466a-bf5e-abf2aa8fd309,instagram,fr,"Pas convaincu du tout par la cybersécurité sous forte charge mémoire, gros ralentissements #techmaroc #startupmaroc",negative
+433549b4-dab7-41d7-bf7c-1372f560e77f,x,fr,"Pas convaincu du tout par Apache Kafka sous forte charge mémoire, gros ralentissements #ingenieur #ia2027",negative
+e8cff4bd-5a07-470e-8e2b-397d02726ac5,instagram,fr,Déçu par la complexité de configuration rencontrée avec les dashboards BI aujourd'hui #bigdata,negative
+67ec013b-6f78-4265-b065-c0106245d3c9,tiktok,fr,Mauvaise expérience sur Apache Kafka : les connecteurs cassent après la mise à jour #dataengineering,negative
+cbb42479-a718-4ea6-a411-783a472949ff,x,fr,"Consommation RAM excessive sur les dashboards BI, difficile à tenir sur une machine locale #ingenieur",negative
+aed5efa8-78c1-4a87-a352-65ce0a1092c7,x,fr,"Grosse lenteur et erreurs répétées sur l'analyse de sentiments, la latence devient problématique #nlp #devops #iceberg",negative
+91de8e81-8e3c-44e5-955f-201007f358fe,instagram,fr,"Consommation RAM excessive sur l'analyse de sentiments, difficile à tenir sur une machine locale #kafka #climat #devops",negative
+09eca9c4-02e2-4d36-a618-18bde4a18b73,tiktok,fr,"Documentation insuffisante pour déboguer efficacement Docker Compose, perte de temps #cybersecurite",negative
+b1a4675d-86f1-46d9-9b37-16cfe5bfca33,reddit,fr,Mauvaise expérience sur Apache Iceberg : les connecteurs cassent après la mise à jour #minio,negative
+db3bbdb0-8c0f-489d-94ff-f8f96fe2ef10,reddit,fr,"Pas convaincu du tout par Streamlit sous forte charge mémoire, gros ralentissements #datawarehouse #casablanca",negative
+fa77c99d-1202-421a-8d1d-d766f28f20a0,x,fr,"Trop d'instabilité cette semaine avec le cloud hybride, vivement un correctif fiable #startupmaroc",negative
+26f148e0-0df9-4796-ad34-b3c0832b2be9,reddit,fr,"Trop d'instabilité cette semaine avec l'écosystème open-source, vivement un correctif fiable #climat",negative
+1c7f1fc9-6d3b-4682-a40e-7ff0bbc34e9a,x,fr,"Consommation RAM excessive sur CamemBERT, difficile à tenir sur une machine locale #opensource #fintech",negative
+b2ff8d07-517f-4865-b5cf-63bf9ffcbc21,reddit,fr,"Pas convaincu du tout par l'analyse de sentiments sous forte charge mémoire, gros ralentissements #football #rabat",negative
+9ca8764f-c3ec-49dd-9862-8425840d0069,x,fr,"Trop d'instabilité cette semaine avec la cybersécurité, vivement un correctif fiable #digitalisation #bigdata",negative
+9719d16c-786b-4874-90c5-0d154bc8f4c9,instagram,fr,Panne frustrante liée à les architectures Lakehouse : plusieurs traitements ont échoué en chaîne #kubernetes,negative
+731c9a85-ed3a-4bba-8f3f-3dbf4efdaa69,x,fr,"Documentation insuffisante pour déboguer efficacement MinIO, perte de temps #cybersecurite",negative
+466a11ad-b42f-4455-ba29-e98de1bf2c7f,tiktok,fr,Panne frustrante liée à Apache Iceberg : plusieurs traitements ont échoué en chaîne #techmaroc,negative
+7e763562-a4e2-4715-8bda-2a5f0be1de5d,tiktok,fr,"Documentation insuffisante pour déboguer efficacement l'écosystème open-source, perte de temps #football",negative
+0c88d887-4395-40d1-b8ec-f4846bc2e789,x,fr,"Grosse lenteur et erreurs répétées sur Streamlit, la latence devient problématique #machinelearning",negative
+ed6014b6-5383-4cc1-bc36-8e401f60ce45,x,fr,Panne frustrante liée à Docker Compose : plusieurs traitements ont échoué en chaîne #deeplearning,negative
+d86a8dbf-2256-444f-a917-a9fbbeb70b53,tiktok,fr,"Grosse lenteur et erreurs répétées sur le Data Warehousing, la latence devient problématique #devops #datawarehouse #camembert",negative
+aaa53af6-984f-4759-84de-15af93629685,tiktok,fr,Déçu par la complexité de configuration rencontrée avec Docker Compose aujourd'hui #analytics #streamlit,negative
+f7e3f724-f8f5-4496-ae83-70466417eb44,instagram,fr,"Direct : Grosse lenteur et erreurs répétées sur la cybersécurité, la latence devient problématique #rabattech #emgrabat",negative
+718387b5-4c35-4a79-86c3-896131486d74,reddit,fr,Sujet le plus partagé du moment — Mauvaise expérience sur Apache Spark : les connecteurs cassent après la mise à jour #rabattech #techmaroc,negative
+7c3fb37a-b92c-465b-b46d-17b5b7da1033,reddit,fr,"Trop d'instabilité cette semaine avec Apache Iceberg, vivement un correctif fiable #bigdata #rabattech #docker",negative
+814ac1ea-5bc6-4e4e-9c9b-7bb06e70f580,instagram,fr,"Pas convaincu du tout par le cloud hybride sous forte charge mémoire, gros ralentissements #techmaroc",negative
+f3be0191-8b42-4cfc-86ec-9b9cc02ac918,tiktok,fr,Panne frustrante liée à PostgreSQL : plusieurs traitements ont échoué en chaîne #kafka #cybersecurite #opensource,negative
+46ac3cc7-7b4f-486f-ab9a-9719062d2d26,tiktok,fr,"Pas convaincu du tout par la qualité des données sous forte charge mémoire, gros ralentissements #mobilite",negative
+cd8f70a8-94f3-4929-a69b-7aedb53151e3,instagram,fr,"Consommation RAM excessive sur MinIO, difficile à tenir sur une machine locale #analytics #ingenieur",negative
+7beb76a2-ae0a-4bbe-b28f-11c8acee6f28,instagram,fr,"Trop d'instabilité cette semaine avec la qualité des données, vivement un correctif fiable #python #rabat",negative
+d0ffa971-910f-4f44-bec5-2f69ac436e12,instagram,fr,"Grosse lenteur et erreurs répétées sur l'écosystème open-source, la latence devient problématique #python #digitalisation",negative
+19cb2d9e-d109-4d54-992c-c87dd8c4198d,reddit,fr,"Trop d'instabilité cette semaine avec Apache Spark, vivement un correctif fiable #rabat",negative
+f0cf5221-f805-4d5c-8c9c-fbe403e057d8,reddit,fr,"Grosse lenteur et erreurs répétées sur MinIO, la latence devient problématique #rabat",negative
+be4c2dc5-bb57-40e9-8767-96d9dfb44eef,tiktok,fr,"Consommation RAM excessive sur le marché tech au Maroc, difficile à tenir sur une machine locale #python #analytics",negative
+958de3e1-ca84-4617-b0b4-f1ebab1a9d38,tiktok,fr,Panne frustrante liée à CamemBERT : plusieurs traitements ont échoué en chaîne #rabat #streamlit,negative
+1b1813b9-7142-4d82-b92c-294100331667,x,fr,"Pas convaincu du tout par l'écosystème open-source sous forte charge mémoire, gros ralentissements #python #climat #rabat",negative
+c2b533f4-0781-4300-92ac-1acf82dcbca2,instagram,fr,"Pas convaincu du tout par CamemBERT sous forte charge mémoire, gros ralentissements #bigdata #dataengineering #techmaroc",negative
+c1d26c07-ac9a-4a0e-9f43-e7955ff9d296,tiktok,fr,Déçu par la complexité de configuration rencontrée avec les architectures Lakehouse aujourd'hui #climat,negative
+7c0d5c79-e89c-4fca-a2ff-e9fc512e5e8e,x,fr,"Documentation insuffisante pour déboguer efficacement la qualité des données, perte de temps #startupmaroc #docker #machinelearning",negative
+e754d4c3-0298-4dd2-8c7b-34e22e07cb63,x,fr,Panne frustrante liée à la qualité des données : plusieurs traitements ont échoué en chaîne #python,negative
+81ddf3ea-5421-462c-ad31-317ca1919e12,instagram,fr,"Consommation RAM excessive sur Docker Compose, difficile à tenir sur une machine locale #digitalisation #cybersecurite #techmaroc",negative
+9bcd1427-6157-4b13-bd82-7cd6e7b70c61,instagram,fr,"Pas convaincu du tout par le Data Warehousing sous forte charge mémoire, gros ralentissements #startupmaroc #techmaroc",negative
+fda9e049-ce97-4d43-942e-7e9b2845941d,tiktok,fr,Mauvaise expérience sur Docker Compose : les connecteurs cassent après la mise à jour #digitalisation,negative
+3b1d7055-0914-40f9-a6e4-f0217efaab96,instagram,fr,"Documentation insuffisante pour déboguer efficacement PostgreSQL, perte de temps #ingenieur #rabat #streamlit",negative
+068c847c-cf08-49be-83f3-0d96e09b87f8,tiktok,fr,"Documentation insuffisante pour déboguer efficacement l'analyse de sentiments, perte de temps #python #machinelearning #minio",negative
+47ff2895-217b-40cf-976b-7fa7eb00c61b,instagram,fr,Déçu par la complexité de configuration rencontrée avec MinIO aujourd'hui #spark,negative
+512896b9-d1a8-470a-afba-959b5ff1e393,tiktok,fr,Panne frustrante liée à les pipelines Medallion : plusieurs traitements ont échoué en chaîne #rabat #devops,negative
+caea5f90-1a74-4650-b9cd-68bc40a5b321,tiktok,fr,"Consommation RAM excessive sur le Data Warehousing, difficile à tenir sur une machine locale #dataengineering #rabat #camembert",negative
+6aab2b2a-e261-4fa5-99e9-7496c4b95acb,x,fr,"Grosse lenteur et erreurs répétées sur PostgreSQL, la latence devient problématique #postgresql #techmaroc",negative
+51a20379-b451-4fab-bad6-3ff7cc80b7bc,x,fr,Déçu par la complexité de configuration rencontrée avec l'analyse de sentiments aujourd'hui #bigdata,negative
+dcbe6961-8300-457a-9045-749dc9b7099e,instagram,fr,Déçu par la complexité de configuration rencontrée avec la cybersécurité aujourd'hui #kubernetes #techmaroc #rabat,negative
+7db1e272-52fb-4682-8f45-dd4c9ed55243,instagram,fr,"Documentation insuffisante pour déboguer efficacement l'intelligence artificielle générative, perte de temps #python #techmaroc #climat",negative
+133dca47-049b-4703-a6ff-f0148b106032,instagram,fr,Ça explose sur les réseaux : Panne frustrante liée à l'analyse de sentiments : plusieurs traitements ont échoué en chaîne #bigdata,negative
+1bf520db-c44d-4a97-b9ca-c1fe198649ee,instagram,fr,"Documentation insuffisante pour déboguer efficacement Apache Kafka, perte de temps #fintech #football",negative
+14b50c19-b4b8-44a0-a4bd-8d7afd40fab9,tiktok,fr,"Pas convaincu du tout par MinIO sous forte charge mémoire, gros ralentissements #fintech",negative
+6d8548ba-3382-411f-a133-88453d83960d,x,fr,Déçu par la complexité de configuration rencontrée avec l'intelligence artificielle générative aujourd'hui #rabat,negative
+498b144c-a964-44e0-bb93-eebfd2c15de1,instagram,fr,"Trop d'instabilité cette semaine avec l'analyse de sentiments, vivement un correctif fiable #machinelearning #climat",negative
+ead38da1-bea1-4a0a-a7e8-29184c79ca27,instagram,fr,Mauvaise expérience sur Apache Spark : les connecteurs cassent après la mise à jour #kubernetes,negative
+17ecc99e-cb66-4b95-ab2e-a4633650f396,instagram,fr,Déçu par la complexité de configuration rencontrée avec Apache Iceberg aujourd'hui #emgrabat,negative
+72e040c7-71cf-49a0-872b-bdb94889869a,reddit,fr,Panne frustrante liée à Streamlit : plusieurs traitements ont échoué en chaîne #rabat #postgresql #ingenieur,negative
+f811ad43-d712-4faa-a927-d61108e6e863,reddit,fr,"Documentation insuffisante pour déboguer efficacement Apache Iceberg, perte de temps #datawarehouse #emgrabat",negative
+62b8b971-c8ef-4fe8-bf07-fa4b1df48d4e,x,fr,"Trop d'instabilité cette semaine avec le marché tech au Maroc, vivement un correctif fiable #dataengineering",negative
+653c669a-d9f9-4008-8dd5-ec39753a531b,reddit,fr,"Grosse lenteur et erreurs répétées sur la cybersécurité, la latence devient problématique #machinelearning #cybersecurite",negative
+afdbc05b-fca5-47de-8adb-b96870a13c89,tiktok,fr,Mauvaise expérience sur les dashboards BI : les connecteurs cassent après la mise à jour #nlp,negative
+305c5d6f-0997-4b9a-9fdb-482df69d1805,tiktok,fr,"Trop d'instabilité cette semaine avec Apache Kafka, vivement un correctif fiable #rabat #streamlit #devops",negative
+8d0f24a5-1b97-4c23-a8fd-74e1c416b278,instagram,fr,"Grosse lenteur et erreurs répétées sur les architectures Lakehouse, la latence devient problématique #rabat #botola",negative
+01b2634a-56da-4c58-bb32-bb5bddc3f612,x,fr,Panne frustrante liée à la cybersécurité : plusieurs traitements ont échoué en chaîne #fintech,negative
+cd6462c9-b921-4073-9a60-394658d8ac8f,x,fr,"Documentation insuffisante pour déboguer efficacement le marché tech au Maroc, perte de temps #ia2027 #rabat",negative
+332c63ae-ca6f-4ea9-8390-606c7bebeb12,instagram,fr,"Trop d'instabilité cette semaine avec les dashboards BI, vivement un correctif fiable #kubernetes #ingenieur #rabat",negative
+e4540286-9dd9-4646-9d89-2032e16874df,reddit,fr,"Trop d'instabilité cette semaine avec Streamlit, vivement un correctif fiable #ingenieur",negative
+32d12469-47ad-41d5-9cb0-6860e9f32aa3,instagram,fr,"Trop d'instabilité cette semaine avec PostgreSQL, vivement un correctif fiable #techmaroc #ingenieur #minio",negative
+29a32d4d-badc-4259-8aa2-ec00ecb9a3e8,x,fr,"Trop d'instabilité cette semaine avec le Data Warehousing, vivement un correctif fiable #ingenieur #rabat #rabattech",negative
+801342bb-fd6d-48e0-94f7-7882496f9ef1,instagram,fr,"Pas convaincu du tout par Apache Spark sous forte charge mémoire, gros ralentissements #mobilite",negative
+193dab13-ed11-4850-a73b-eecbe7b986cb,tiktok,fr,"Consommation RAM excessive sur Streamlit, difficile à tenir sur une machine locale #dataengineering #minio",negative
+a02b009e-e7ed-4720-b69d-1b9ef0642867,x,fr,"Documentation insuffisante pour déboguer efficacement les architectures Lakehouse, perte de temps #dataengineering #rabat #techmaroc",negative
+44e546c3-1165-47e4-a398-dadbff57dbd7,x,fr,"Pas convaincu du tout par les pipelines Medallion sous forte charge mémoire, gros ralentissements #rabat #techmaroc #spark",negative
+6cc73151-1172-44f7-9364-5e439a18e6bb,instagram,fr,"Consommation RAM excessive sur l'écosystème open-source, difficile à tenir sur une machine locale #iceberg #nlp",negative
+d2e4c815-9125-4174-8814-f3aa6b851f64,tiktok,fr,"Grosse lenteur et erreurs répétées sur la qualité des données, la latence devient problématique #kafka",negative
+1875b9f7-a061-4c8a-ad48-f547ab3e0a28,tiktok,fr,"Documentation insuffisante pour déboguer efficacement CamemBERT, perte de temps #postgresql",negative
+326ab4b1-c251-43c7-8991-2512a304d72d,instagram,fr,Mauvaise expérience sur l'écosystème open-source : les connecteurs cassent après la mise à jour #python #techmaroc,negative
+3f30ba99-ac90-48c2-af71-3fbf9b7e3ea5,tiktok,fr,Déçu par la complexité de configuration rencontrée avec la qualité des données aujourd'hui #ia2027 #digitalisation #bigdata,negative
+9ff68683-07df-4eeb-b788-de0b2ae9ff94,reddit,fr,Mauvaise expérience sur PostgreSQL : les connecteurs cassent après la mise à jour #kubernetes #datawarehouse #streamlit,negative
+ea489dae-2b99-4902-836d-943faad29f81,x,fr,"Consommation RAM excessive sur la qualité des données, difficile à tenir sur une machine locale #techmaroc",negative
+967b11ad-b182-46ec-aea1-2e27fc564447,tiktok,fr,"Grosse lenteur et erreurs répétées sur CamemBERT, la latence devient problématique #analytics #ingenieur",negative
+12129c91-d2be-4547-a7f3-95e4945d09a4,tiktok,fr,"Consommation RAM excessive sur Apache Iceberg, difficile à tenir sur une machine locale #rabat",negative
+3e312214-46b4-4607-b16c-7f7821a11d02,instagram,fr,"Grosse lenteur et erreurs répétées sur le cloud hybride, la latence devient problématique #football #digitalisation",negative
+eca65892-a318-4f5c-9034-65033d572a9e,instagram,fr,"Consommation RAM excessive sur l'intelligence artificielle générative, difficile à tenir sur une machine locale #python #cybersecurite #climat",negative
+b25d9eb0-3389-495a-87ce-b34fdeec4986,x,fr,Direct : Déçu par la complexité de configuration rencontrée avec la qualité des données aujourd'hui #cloudoutage #cybersecurite,negative
+aebe4ad1-7ae4-4730-8e70-01fe08fe1505,tiktok,fr,Panne frustrante liée à l'intelligence artificielle générative : plusieurs traitements ont échoué en chaîne #analytics,negative
+5c2e38fc-d479-468c-bc3e-7cb8d8b04dcb,reddit,fr,Déçu par la complexité de configuration rencontrée avec le Data Warehousing aujourd'hui #techmaroc,negative
+1223785a-85d6-4ab2-973e-202e71f13574,reddit,fr,Panne frustrante liée à Apache Spark : plusieurs traitements ont échoué en chaîne #techmaroc,negative
+c3357282-5d2c-494f-9bd0-02e939c47dcd,reddit,fr,"Consommation RAM excessive sur PostgreSQL, difficile à tenir sur une machine locale #camembert",negative
+621ec742-e1bf-4697-bd9a-639f8a28a9ea,x,fr,Mauvaise expérience sur le cloud hybride : les connecteurs cassent après la mise à jour #startupmaroc,negative
+c9a6d8d7-45ca-4c1b-8907-b65836a52ce8,x,fr,"Consommation RAM excessive sur Apache Spark, difficile à tenir sur une machine locale #bigdata #rabattech",negative
+6ea46613-fcba-469e-94c9-a8462d879345,instagram,fr,"Pas convaincu du tout par le marché tech au Maroc sous forte charge mémoire, gros ralentissements #deeplearning #climat #bigdata",negative
+f61e374d-9ee2-4f9b-aa52-10459d6b86b9,instagram,fr,Mauvaise expérience sur l'analyse de sentiments : les connecteurs cassent après la mise à jour #spark #datawarehouse,negative
+eaa79e26-5519-48b7-9d3f-138a37a6a575,instagram,fr,Nouvelle documentation disponible concernant la configuration de PostgreSQL #kubernetes #cybersecurite,neutral
+2e351b81-4703-4aaf-9428-43c84ae3981c,x,fr,Nouvelle documentation disponible concernant la configuration de Apache Kafka #camembert,neutral
+17819bd5-9ed5-40b1-86d6-c1a0c9fd4033,x,fr,Comparaison factuelle des options de déploiement pour la cybersécurité en environnement local #streamlit #docker #dataengineering,neutral
+7a43475b-a0d5-4ca2-a7bb-c5388f8ef417,reddit,fr,Point d'étape technique sur l'analyse de sentiments : architecture validée et tests en cours #minio #startupmaroc #bigdata,neutral
+64df935c-3b2a-4af6-b536-0a959ffe17f6,instagram,fr,Point d'étape technique sur Docker Compose : architecture validée et tests en cours #botola #casablanca #bigdata,neutral
+e64b6b38-30ae-4960-a855-f1caea47d8d4,tiktok,fr,Comparaison factuelle des options de déploiement pour MinIO en environnement local #analytics,neutral
+625737cf-1878-4ae5-a177-66b182ce4e0c,instagram,fr,Résumé de la veille hebdomadaire portant sur Apache Spark et les formats ouverts #digitalisation,neutral
+c0af6a60-e06c-4a0a-ad82-8e2ec4229325,instagram,fr,Point d'étape technique sur la qualité des données : architecture validée et tests en cours #analytics #techmaroc #postgresql,neutral
+0f25152b-27ce-4017-b20d-3aeaa998a3ee,x,fr,Comparaison factuelle des options de déploiement pour Streamlit en environnement local #cybersecurite,neutral
+dd32b854-f3f2-43b7-82d4-f31c51c680ca,x,fr,Résumé de la veille hebdomadaire portant sur Apache Iceberg et les formats ouverts #python #datawarehouse,neutral
+148c5b22-bbc9-4d6f-82b3-091c1583fab3,x,fr,Retour sur la mise en place de Apache Kafka dans notre stack de démonstration #climat,neutral
+70e4419d-2e58-47df-9204-e88519ba67d9,x,fr,Comparaison factuelle des options de déploiement pour Apache Spark en environnement local #deeplearning #rabat #python,neutral
+50e5b85a-11b0-437e-9c94-0b5f09fd4667,tiktok,fr,Session d'étude prévue cette semaine autour de la qualité des données et de la gouvernance #techmaroc #rabat #botola,neutral
+ee4523f6-0288-42b8-97c0-94d79c8e71cd,tiktok,fr,Point d'étape technique sur le cloud hybride : architecture validée et tests en cours #digitalisation #ingenieur #bigdata,neutral
+8194dbaa-e34a-40b4-9d7a-91819e4e31cf,instagram,fr,Nouvelle documentation disponible concernant la configuration de le cloud hybride #dataengineering #rabat,neutral
+7555a28c-363e-4be7-9fbe-b1423d5c8cab,reddit,fr,Comparaison factuelle des options de déploiement pour l'analyse de sentiments en environnement local #opensource,neutral
+69ff7a6a-fd9d-4846-adac-e8596b76cc7f,instagram,fr,Résumé de la veille hebdomadaire portant sur les architectures Lakehouse et les formats ouverts #techmaroc #datawarehouse #bigdata,neutral
+9cfc29ae-c7be-46da-a2f8-07c58fd87f81,tiktok,fr,Mise à jour planifiée demain concernant le service la cybersécurité #dataengineering #emgrabat #techmaroc,neutral
+95cad99a-3a3d-4805-bb33-64372d7158cc,tiktok,fr,Comparaison factuelle des options de déploiement pour les pipelines Medallion en environnement local #python #dataengineering #cybersecurite,neutral
+e2f14638-adeb-4dfb-bbe3-ddb8278a3e5a,instagram,fr,Direct : Point d'étape technique sur PostgreSQL : architecture validée et tests en cours #techmaroc #nlp,neutral
+0d8adcc6-feb3-4855-88e6-127346801378,tiktok,fr,Mise à jour planifiée demain concernant le service Apache Iceberg #iceberg,neutral
+d9259a4b-ac07-48c7-9657-8ecb5529885a,instagram,fr,Point d'étape technique sur les pipelines Medallion : architecture validée et tests en cours #devops #spark,neutral
+02d3c9aa-1196-4533-b56e-5e3582a89acd,instagram,fr,Comparaison factuelle des options de déploiement pour les dashboards BI en environnement local #techmaroc #streamlit #rabat,neutral
+cb70c67b-1d7a-4727-ac13-e4e8610918c9,x,fr,Résumé de la veille hebdomadaire portant sur la cybersécurité et les formats ouverts #analytics #football #climat,neutral
+16622d42-fa40-47af-9c40-3678c6a063a8,instagram,fr,Mise à jour planifiée demain concernant le service le Data Warehousing #iceberg #devops #rabat,neutral
+79127753-9209-4621-99a9-e2c2bb44c902,instagram,fr,Résumé de la veille hebdomadaire portant sur Streamlit et les formats ouverts #digitalisation,neutral
+b32e98a7-7c6a-4cce-bfc6-4af0d4ca8bd2,instagram,fr,Quelqu'un a-t-il des retours récents sur les performances de le cloud hybride ? #kafka,neutral
+fb34b569-0ce6-4efb-9e2d-76f935989117,tiktok,fr,Retour sur la mise en place de l'écosystème open-source dans notre stack de démonstration #deeplearning #python #cybersecurite,neutral
+11062a35-7d10-4f9f-8a8b-6e4ce6f7b3d4,tiktok,fr,Comparaison factuelle des options de déploiement pour Apache Iceberg en environnement local #docker,neutral
+8b1cb9e5-226e-4cdc-bbf4-c9343ca9c2fa,x,fr,Mise à jour planifiée demain concernant le service PostgreSQL #dataengineering #ingenieur,neutral
+67428cc9-243a-4507-8394-f57344a277b7,tiktok,fr,Point d'étape technique sur le marché tech au Maroc : architecture validée et tests en cours #kubernetes #rabat #casablanca,neutral
+ce3260d3-3ec8-4e16-8c09-ac2e6dccd615,x,fr,Point d'étape technique sur la cybersécurité : architecture validée et tests en cours #python #casablanca,neutral
+4d086f38-51c8-47b5-aebd-86eb051e7870,instagram,fr,Résumé de la veille hebdomadaire portant sur les pipelines Medallion et les formats ouverts #techmaroc #bigdata #kafka,neutral
+80472ccd-9599-4496-9d66-2dd3f97fe2fa,x,fr,Point d'étape technique sur Apache Iceberg : architecture validée et tests en cours #techmaroc,neutral
+3a9d72f3-bea5-4193-b91c-26cb8c5f07fc,instagram,fr,Nouvelle documentation disponible concernant la configuration de Apache Iceberg #streamlit #rabattech,neutral
+0702333c-437f-4763-9b61-bb4fcaa34bcd,instagram,fr,Quelqu'un a-t-il des retours récents sur les performances de Docker Compose ? #devops #python #postgresql,neutral
+c065944a-83fa-4df8-8af9-59aabb185d4a,instagram,fr,Nouvelle documentation disponible concernant la configuration de l'écosystème open-source #camembert #rabat #casablanca,neutral
+30ed25c6-49f6-4ce8-8530-42f059ca1f18,x,fr,Retour sur la mise en place de le Data Warehousing dans notre stack de démonstration #digitalisation,neutral
+7ea3dbf3-d052-4f1f-9e31-a2c8dd51e00b,instagram,fr,Nouvelle documentation disponible concernant la configuration de les architectures Lakehouse #rabat #ia2027 #techmaroc,neutral
+981bee93-9d40-4e95-a65f-a24eed0f4bdf,tiktok,fr,Mise à jour planifiée demain concernant le service Apache Kafka #climat,neutral
+fff24dcd-c07d-4baf-8dab-4ef2979a5da2,instagram,fr,Résumé de la veille hebdomadaire portant sur MinIO et les formats ouverts #datawarehouse #ia2027 #kafka,neutral
+bdad17b1-4896-4972-ac63-e2eee397b051,tiktok,fr,Nouvelle documentation disponible concernant la configuration de le marché tech au Maroc #casablanca #startupmaroc,neutral
+f790a3f0-c878-4c30-bcd3-c9cd6b88082b,instagram,fr,Point d'étape technique sur CamemBERT : architecture validée et tests en cours #opensource,neutral
+3770c481-b949-47e4-9ce1-00e388a5dbc6,x,fr,Session d'étude prévue cette semaine autour de Apache Iceberg et de la gouvernance #rabat #ingenieur #iceberg,neutral
+6649f862-f714-4060-98e7-1b954c632615,reddit,fr,Quelqu'un a-t-il des retours récents sur les performances de les architectures Lakehouse ? #ingenieur,neutral
+85efdbec-9d6b-4276-a3e4-e8122a2a4f36,instagram,fr,Résumé de la veille hebdomadaire portant sur le marché tech au Maroc et les formats ouverts #cybersecurite #techmaroc #ingenieur,neutral
+61874fa9-5c09-4a5c-985d-fd17925814d9,tiktok,fr,Mise à jour planifiée demain concernant le service Apache Spark #devops,neutral
+2c30414a-e3f3-44ed-bf68-8af656948e71,x,fr,Point d'étape technique sur PostgreSQL : architecture validée et tests en cours #nlp #analytics #football,neutral
+a7540837-6ae0-4e01-87ac-aec9137b41c2,x,fr,Résumé de la veille hebdomadaire portant sur le Data Warehousing et les formats ouverts #dataengineering,neutral
+474762f8-1969-4375-976d-3710f3c513df,instagram,fr,Comparaison factuelle des options de déploiement pour Docker Compose en environnement local #techmaroc #rabattech #camembert,neutral
+e2d4d69a-edc8-47d8-8e54-44aff18f9a30,x,fr,Comparaison factuelle des options de déploiement pour le Data Warehousing en environnement local #python #techmaroc #rabat,neutral
+eed5a71b-2740-429d-b7d7-5510ffa72ae1,tiktok,fr,Nouvelle documentation disponible concernant la configuration de les dashboards BI #climat #techmaroc,neutral
+f610e5e4-bc3f-4acb-9d02-81d6de650230,x,fr,Quelqu'un a-t-il des retours récents sur les performances de Apache Spark ? #rabat,neutral
+13f26e0f-6170-4991-9c2c-226497b2fa07,instagram,fr,Comparaison factuelle des options de déploiement pour CamemBERT en environnement local #dataengineering #machinelearning,neutral
+3e06ff5d-142a-42bb-ac27-40dc265c85c2,reddit,fr,Point d'étape technique sur les dashboards BI : architecture validée et tests en cours #minio #rabat #rabattech,neutral
+4b8a3f8b-9b32-4e53-8c63-e60d7cd0b9c4,x,fr,Quelqu'un a-t-il des retours récents sur les performances de le Data Warehousing ? #ingenieur,neutral
+622ecdaf-5a07-43a1-849a-a2841415c20e,instagram,fr,Résumé de la veille hebdomadaire portant sur les dashboards BI et les formats ouverts #emgrabat,neutral
+27e9ab67-17b4-4201-8c79-590d4dfb6861,x,fr,Nouvelle documentation disponible concernant la configuration de Streamlit #climat #rabat #cybersecurite,neutral
+30683a88-e778-4eaf-bc7d-ea5f037ed4db,instagram,fr,Quelqu'un a-t-il des retours récents sur les performances de l'intelligence artificielle générative ? #cloudoutage #minio,neutral
+e8a6d8d6-f877-4779-befc-8c3e8eff12c0,x,fr,Mise à jour planifiée demain concernant le service l'écosystème open-source #analytics #iceberg #rabat,neutral
+1823d120-2c71-49a4-a426-76dd9c931dd1,x,fr,Sujet le plus partagé du moment — Point d'étape technique sur CamemBERT : architecture validée et tests en cours #devops #digitalisation #kubernetes,neutral
+30e31645-b66c-4a03-b78a-a5263efa528c,x,fr,Retour sur la mise en place de PostgreSQL dans notre stack de démonstration #rabat #techmaroc,neutral
+453e50e0-232e-44ea-9fe3-28d550be6294,reddit,fr,Quelqu'un a-t-il des retours récents sur les performances de les dashboards BI ? #fintech,neutral
+8c31d850-ee4e-4cf1-9406-cfd13474d315,reddit,fr,Point d'étape technique sur l'intelligence artificielle générative : architecture validée et tests en cours #football #ia2027,neutral
+761bcdfe-0880-4136-b8d5-75b8d2ac8668,tiktok,fr,Session d'étude prévue cette semaine autour de l'analyse de sentiments et de la gouvernance #rabat,neutral
+752debab-a951-4cfb-92de-6a9e8a83e051,tiktok,fr,Retour sur la mise en place de CamemBERT dans notre stack de démonstration #datawarehouse #python #mobilite,neutral
+430538f2-69d8-43ab-b088-87f927d18340,reddit,fr,Point d'étape technique sur Streamlit : architecture validée et tests en cours #datawarehouse #techmaroc,neutral
+1f3db3ac-c0e4-4ec7-b617-9ea996d0a7d2,instagram,fr,ALERTE TENDANCE : Quelqu'un a-t-il des retours récents sur les performances de le marché tech au Maroc ? #emgrabat #rabattech #python,neutral
+5d31f8b9-17e7-4c6a-a897-04516f2ee138,x,fr,Nouvelle documentation disponible concernant la configuration de MinIO #rabat #bigdata #docker,neutral
+4766229e-0895-4f3c-b941-a6a46b2afb3a,x,fr,Nouvelle documentation disponible concernant la configuration de la cybersécurité #emgrabat #botola,neutral
+59179231-ccfb-44a2-877b-102d1335d076,instagram,fr,Retour sur la mise en place de Docker Compose dans notre stack de démonstration #dataengineering #kafka,neutral
+8d038911-613a-4070-834c-97079f20c48d,tiktok,fr,Retour sur la mise en place de Apache Iceberg dans notre stack de démonstration #analytics #rabat,neutral
+c00c271a-6fbe-4b04-a99c-f6b0033d74ad,instagram,fr,Résumé de la veille hebdomadaire portant sur l'analyse de sentiments et les formats ouverts #rabat #python #techmaroc,neutral
+bc460db5-6c98-41cd-839b-d3583f423a82,reddit,fr,Comparaison factuelle des options de déploiement pour la qualité des données en environnement local #analytics #techmaroc,neutral
+9f47fd7c-a47a-484b-a7ed-2748b7554a43,tiktok,fr,Session d'étude prévue cette semaine autour de l'écosystème open-source et de la gouvernance #analytics #casablanca #ingenieur,neutral
+3a013069-68b0-4c6f-bca2-fc2c2e182d78,instagram,fr,Mise à jour planifiée demain concernant le service l'analyse de sentiments #emgrabat #cybersecurite,neutral
+92f976e0-9389-4784-bb23-a28fb23d3393,instagram,fr,Résumé de la veille hebdomadaire portant sur PostgreSQL et les formats ouverts #ingenieur,neutral
+2d6b09ba-b1b7-424f-a35c-4a833a703743,tiktok,fr,Session d'étude prévue cette semaine autour de le cloud hybride et de la gouvernance #mobilite,neutral
+2d44382d-22e6-454e-9378-49e799630e73,x,fr,Retour sur la mise en place de Streamlit dans notre stack de démonstration #emgrabat,neutral
+3a148d22-f5b7-422d-b41f-01422aed7b5a,x,fr,Comparaison factuelle des options de déploiement pour les architectures Lakehouse en environnement local #python #ingenieur,neutral
+22327bb3-5607-4a34-a08b-05567d12e0d2,instagram,fr,Quelqu'un a-t-il des retours récents sur les performances de Streamlit ? #rabat #analytics,neutral
+23f9d5d1-d5af-43c1-8b31-cb380f555d39,instagram,fr,Session d'étude prévue cette semaine autour de Docker Compose et de la gouvernance #techmaroc,neutral
+b52127d6-1699-45df-b937-ab13c7e8501b,tiktok,fr,Retour sur la mise en place de les architectures Lakehouse dans notre stack de démonstration #kafka,neutral
+9099b032-3b60-41da-ac83-28f384a9e047,tiktok,fr,Session d'étude prévue cette semaine autour de Apache Spark et de la gouvernance #casablanca #cybersecurite,neutral
+480cdc30-d0a5-4280-b31e-c99351909733,x,fr,Quelqu'un a-t-il des retours récents sur les performances de l'analyse de sentiments ? #analytics,neutral
+e71e3bff-3243-47bc-aa0f-c0b54f7d3b10,tiktok,fr,Résumé de la veille hebdomadaire portant sur CamemBERT et les formats ouverts #rabat #digitalisation,neutral
+f797f69b-5e43-47b5-8d3f-04c12745821a,tiktok,fr,Nouvelle documentation disponible concernant la configuration de les pipelines Medallion #python,neutral
+83e23e85-b6ea-4139-a2ed-368014a34cec,instagram,fr,Comparaison factuelle des options de déploiement pour le cloud hybride en environnement local #casablanca,neutral
+9be8ce5d-1de9-4616-936f-1a2ab518fd65,tiktok,fr,Session d'étude prévue cette semaine autour de Apache Kafka et de la gouvernance #opensource #casablanca,neutral
+3d162ab9-b01c-4191-a81b-60ffda41a15f,tiktok,fr,Quelqu'un a-t-il des retours récents sur les performances de CamemBERT ? #climat #dataengineering,neutral
+bbdf8b94-0b1a-4d49-8f7c-c5e3dce342f0,tiktok,fr,Quelqu'un a-t-il des retours récents sur les performances de Apache Iceberg ? #deeplearning #opensource,neutral
+69cd9b81-7a3e-4b48-a586-b2b2660be555,tiktok,fr,ALERTE TENDANCE : Retour sur la mise en place de Streamlit dans notre stack de démonstration #cybersecurite #devops,neutral
+782ba732-694b-4c72-bdbd-e99ae5e44b38,x,fr,Retour sur la mise en place de l'analyse de sentiments dans notre stack de démonstration #dataengineering #bigdata,neutral
+6628e0dc-7e4d-4df1-a4a1-8452dae5298a,x,fr,Session d'étude prévue cette semaine autour de l'intelligence artificielle générative et de la gouvernance #dataengineering,neutral
+fc028c6f-452a-48ec-9b55-ea0d7f481bb6,x,fr,Mise à jour planifiée demain concernant le service les architectures Lakehouse #rabat #techmaroc,neutral
+817330a2-449b-4c94-afd1-ce08cf2c843c,tiktok,fr,Comparaison factuelle des options de déploiement pour Apache Kafka en environnement local #startupmaroc #emgrabat,neutral
+d3a584d3-37e1-45c6-91c7-86c31f096e36,x,fr,Résumé de la veille hebdomadaire portant sur Apache Kafka et les formats ouverts #python,neutral
+f563f9c0-a3c3-47bf-9445-8265360d6f15,reddit,fr,Sujet le plus partagé du moment — Comparaison factuelle des options de déploiement pour le cloud hybride en environnement local #techmaroc #emgrabat #analytics,neutral
+d4803319-39ef-4441-871d-b24fd80bfdaf,reddit,fr,Quelqu'un a-t-il des retours récents sur les performances de la qualité des données ? #football,neutral
+5a87e27a-a7d4-4a94-b438-e3b8652dd791,tiktok,fr,Point d'étape technique sur Apache Spark : architecture validée et tests en cours #rabat #fintech #cybersecurite,neutral
+c91ac2f2-41e4-4392-b583-6d914eb13673,reddit,fr,"Super atelier sur le marché tech au Maroc : clair, concret et directement applicable #techmaroc #rabat #deeplearning",positive
+a0725989-a1db-430f-9fb0-abc3aecbf7f1,x,fr,"Super atelier sur Streamlit : clair, concret et directement applicable #climat",positive
+c8800385-1348-414d-9ec0-9f38ab0537ee,instagram,fr,Adopter l'écosystème open-source a transformé notre pipeline de données en quelques jours #machinelearning #opensource,positive
+8753ce2e-c6dc-4cbe-9031-41a249abf564,instagram,fr,Bravo à l'équipe pour cette démonstration réussie autour de CamemBERT #techmaroc #rabat,positive
+c244e298-5296-42f1-8e31-a915c9e37188,x,fr,"Quelle avancée majeure pour l'écosystème open-source cette année, hâte de voir la suite ! #dataengineering",positive
+343cbb7e-c4a8-47ad-9ae4-9280c5c34bf6,tiktok,fr,"Super atelier sur l'analyse de sentiments : clair, concret et directement applicable #python",positive
+7c49dcfe-f127-4feb-b8c7-a2fdf5009e6d,x,fr,Bravo à l'équipe pour cette démonstration réussie autour de MinIO #cloudoutage #python,positive
+4b6ab36f-f764-4d2c-a57d-74614698f6cd,tiktok,fr,"Quelle avancée majeure pour l'intelligence artificielle générative cette année, hâte de voir la suite ! #cybersecurite #rabat #techmaroc",positive
+292ff954-c863-453a-9786-eef21bb74787,instagram,fr,"Merci pour le partage sur les dashboards BI, une ressource indispensable pour la communauté #botola #bigdata",positive
+bf58d437-fe1f-4863-b619-86b06d952553,x,fr,"Merci pour le partage sur la qualité des données, une ressource indispensable pour la communauté #spark #casablanca",positive
+4a98f39f-c146-4b17-923f-3c9cc9f16408,x,fr,"Très impressionné par les progrès sur CamemBERT, un vrai gain de productivité #bigdata",positive
+a1305203-cc72-4f11-9be2-71e50003d09b,x,fr,"Quelle avancée majeure pour la qualité des données cette année, hâte de voir la suite ! #opensource",positive
+a47149ae-7b5f-4478-9fd4-a95392e78e69,reddit,fr,"ALERTE TENDANCE : Merci pour le partage sur Apache Spark, une ressource indispensable pour la communauté #cloudoutage #kafka",positive
+a1c00ff7-7c82-4d23-96f2-2dc3bbe442e9,tiktok,fr,"Très impressionné par les progrès sur l'écosystème open-source, un vrai gain de productivité #rabat #docker",positive
+d07ae9fd-ac57-44df-b01b-b17104c78f58,x,fr,"Très impressionné par les progrès sur la cybersécurité, un vrai gain de productivité #python",positive
+5ae140d2-39ad-4171-969c-9898628752d0,tiktok,fr,"Super atelier sur Apache Kafka : clair, concret et directement applicable #techmaroc",positive
+8aea1e3c-307e-4c89-8659-75b8883f55e3,instagram,fr,"Quelle avancée majeure pour la cybersécurité cette année, hâte de voir la suite ! #deeplearning",positive
+7eccae1a-c0e1-42f0-ac4e-c95079f7a436,reddit,fr,"Merci pour le partage sur l'écosystème open-source, une ressource indispensable pour la communauté #rabat #devops",positive
+37c2dcd6-b71f-4379-8754-204e1accd16e,tiktok,fr,"Super atelier sur les architectures Lakehouse : clair, concret et directement applicable #streamlit #analytics #football",positive
+9e848ffb-538b-43cb-8a18-367fb82a5f54,instagram,fr,Bravo à l'équipe pour cette démonstration réussie autour de Apache Iceberg #dataengineering #bigdata #rabat,positive
+d8980053-788b-4274-b993-8f44dd71f1df,x,fr,Bravo à l'équipe pour cette démonstration réussie autour de le Data Warehousing #dataengineering,positive
+e12547f4-8b92-47a8-a5fd-0389f028c01f,instagram,fr,Adopter Apache Kafka a transformé notre pipeline de données en quelques jours #dataengineering,positive
+8b8c12e4-2ff6-40cf-8303-34abea51cc41,instagram,fr,"ALERTE TENDANCE : Merci pour le partage sur Apache Kafka, une ressource indispensable pour la communauté #emgrabat",positive
+4f1654f4-9b46-4779-8163-9628caad0ec4,tiktok,fr,"Merci pour le partage sur MinIO, une ressource indispensable pour la communauté #spark #techmaroc",positive
+99249d85-fd9c-40c3-a972-3882a6d9d3d1,instagram,fr,Excellent retour d'expérience avec MinIO aujourd'hui ! Performances remarquables #techmaroc #cloudoutage,positive
+519965fe-564b-4cd0-bc18-f1138add5075,tiktok,fr,Bravo à l'équipe pour cette démonstration réussie autour de l'écosystème open-source #kafka #python #rabat,positive
+c2ff4b29-f864-4b60-adc3-e3f5b5dd53f9,tiktok,fr,"Très impressionné par les progrès sur Apache Iceberg, un vrai gain de productivité #techmaroc",positive
+dc7ce079-92d1-400d-94e4-428675351663,instagram,fr,Adopter PostgreSQL a transformé notre pipeline de données en quelques jours #rabat #bigdata,positive
+7c005a78-d5a2-4c3d-abb5-c91977ea9d4c,tiktok,fr,Bravo à l'équipe pour cette démonstration réussie autour de Docker Compose #rabat #ingenieur,positive
+c0b634b5-332d-4697-98f3-ef10a60abac8,tiktok,fr,"Merci pour le partage sur le marché tech au Maroc, une ressource indispensable pour la communauté #football",positive
+f83ac1f5-5534-477d-8730-8155dd65fdf2,tiktok,fr,"Quelle avancée majeure pour Apache Kafka cette année, hâte de voir la suite ! #climat #ingenieur #kubernetes",positive
+bdfd9767-5d02-4966-8671-3eeb75d09c8c,x,fr,Bravo à l'équipe pour cette démonstration réussie autour de Apache Spark #rabat #python,positive
+90fe9c9c-5ab8-45aa-a414-5302eb01e41c,x,fr,"Super atelier sur les dashboards BI : clair, concret et directement applicable #dataengineering #rabat",positive
+ae4ece13-6981-443c-a2e5-2ae142ed70a1,x,fr,"Très impressionné par les progrès sur les pipelines Medallion, un vrai gain de productivité #rabat #postgresql",positive
+30437fa2-e191-4de6-bb92-4f3625524464,reddit,fr,"Merci pour le partage sur l'intelligence artificielle générative, une ressource indispensable pour la communauté #football #bigdata",positive
+8758c128-8c0f-41c9-ab09-574651b0c9f1,x,fr,"Super atelier sur PostgreSQL : clair, concret et directement applicable #devops #opensource",positive
+4a5039e6-0a31-49f7-a9a9-bbf0da8295a0,x,fr,Adopter la qualité des données a transformé notre pipeline de données en quelques jours #opensource #nlp #dataengineering,positive
+5875bcfc-472f-4c78-8557-bef3d87e43ac,tiktok,fr,Adopter Streamlit a transformé notre pipeline de données en quelques jours #dataengineering #opensource #techmaroc,positive
+fefeea74-99d4-4144-8c33-d4efb8d74803,reddit,fr,"Quelle avancée majeure pour les architectures Lakehouse cette année, hâte de voir la suite ! #analytics #camembert #rabat",positive
+5e6f4ee1-3e4c-4345-bbc7-f805a923d4c2,x,fr,Bravo à l'équipe pour cette démonstration réussie autour de Streamlit #techmaroc,positive
+c352ca7c-ef2e-442f-8bc2-72243cb82ec8,x,fr,"Très impressionné par les progrès sur la qualité des données, un vrai gain de productivité #ingenieur #streamlit",positive
+ce4307c4-2bfd-4bf9-b849-8d35c329732b,tiktok,fr,"Quelle avancée majeure pour Apache Spark cette année, hâte de voir la suite ! #cybersecurite #climat #rabat",positive
+5c5b405b-a883-45a1-9632-204e336543d8,instagram,fr,"Super atelier sur la cybersécurité : clair, concret et directement applicable #opensource",positive
+da3da18b-7bbd-4826-bf4d-bf02fc3c75cf,tiktok,fr,Excellent retour d'expérience avec CamemBERT aujourd'hui ! Performances remarquables #botola,positive
+8deec508-bba2-4643-9d18-8b7af2a2408a,x,fr,Adopter Apache Spark a transformé notre pipeline de données en quelques jours #ingenieur #emgrabat,positive
+46f58ae6-7a5c-48ca-b2e7-25204d83b055,x,fr,"Très impressionné par les progrès sur Apache Spark, un vrai gain de productivité #cloudoutage #football #opensource",positive
+2ecb538a-e855-4c75-8158-3e6c0d0c05e3,tiktok,fr,Excellent retour d'expérience avec Docker Compose aujourd'hui ! Performances remarquables #kafka #docker,positive
+941fc7cf-b2ae-442c-8802-99aa3afaec95,x,fr,Franchement convaincu par la stabilité et la rapidité de le marché tech au Maroc #climat #startupmaroc #ingenieur,positive
+0f641d79-d772-4ab4-8b7b-4cbece1aa7e1,x,fr,Adopter la cybersécurité a transformé notre pipeline de données en quelques jours #techmaroc,positive
+8a7b3b88-938b-4372-b96c-4f6238fb870c,x,fr,Bravo à l'équipe pour cette démonstration réussie autour de les dashboards BI #ia2027,positive
+268057b1-9c9b-4fe1-807a-2974f7cbeebe,tiktok,fr,Adopter Docker Compose a transformé notre pipeline de données en quelques jours #devops #python,positive
+662d826f-86e8-4510-a192-abeccb685168,tiktok,fr,"Quelle avancée majeure pour Streamlit cette année, hâte de voir la suite ! #casablanca",positive
+0c23fd1d-3b8b-4e56-ba2c-0dd7ea6a42ca,x,fr,"Merci pour le partage sur l'analyse de sentiments, une ressource indispensable pour la communauté #casablanca #rabat",positive
+1ee6a2c3-9791-49e8-b0c2-49d75a1ccc49,x,fr,Franchement convaincu par la stabilité et la rapidité de l'analyse de sentiments #rabat #rabattech,positive
+0959277e-2800-414c-b4a0-9a8e54bf3150,x,fr,Franchement convaincu par la stabilité et la rapidité de le Data Warehousing #rabat #spark #dataengineering,positive
+5d06fdc3-fe64-41f0-bec2-eadebf88f749,tiktok,fr,Franchement convaincu par la stabilité et la rapidité de Apache Spark #opensource #ingenieur,positive
+1b5ce83d-d0a1-40fc-8188-c9b618e9ea4e,instagram,fr,Bravo à l'équipe pour cette démonstration réussie autour de la qualité des données #docker #rabat,positive
+dc80da86-e4e9-45a2-b403-60dc05b85866,x,fr,"Très impressionné par les progrès sur Docker Compose, un vrai gain de productivité #analytics #streamlit #mobilite",positive
+56eed98b-c61d-44e8-802f-d063ccb33755,x,fr,"Quelle avancée majeure pour les dashboards BI cette année, hâte de voir la suite ! #rabat #postgresql #casablanca",positive
+eaaa94c8-a097-4fe3-831d-b215d7d0dc99,tiktok,fr,Franchement convaincu par la stabilité et la rapidité de le cloud hybride #minio #python #opensource,positive
+3ff3a8e4-209c-4140-aa7a-9fa20111c814,instagram,fr,Excellent retour d'expérience avec les architectures Lakehouse aujourd'hui ! Performances remarquables #streamlit,positive
+fe5572ba-d87c-45e5-a223-21c34d0f1027,instagram,fr,Franchement convaincu par la stabilité et la rapidité de Docker Compose #bigdata #rabat #streamlit,positive
+66a27122-cc3f-4fd1-b038-82a637c6ffb7,instagram,fr,Franchement convaincu par la stabilité et la rapidité de les dashboards BI #ingenieur #python,positive
+486591ea-d01a-4890-84fd-1b6328503b70,tiktok,fr,Franchement convaincu par la stabilité et la rapidité de PostgreSQL #techmaroc,positive
+0901174d-6d99-4ad9-aea7-185748afc17e,instagram,fr,"Très impressionné par les progrès sur l'analyse de sentiments, un vrai gain de productivité #rabat",positive
+23fe1431-00e1-4bae-8bbf-77ab66ca9c9c,instagram,fr,Bravo à l'équipe pour cette démonstration réussie autour de l'intelligence artificielle générative #devops,positive
+e927194f-1402-44a1-b9ed-7f8be08db89f,tiktok,fr,Franchement convaincu par la stabilité et la rapidité de MinIO #ia2027 #techmaroc #python,positive
+e05f7409-96ee-438e-98d3-af800d6f79f8,reddit,fr,"Quelle avancée majeure pour PostgreSQL cette année, hâte de voir la suite ! #ingenieur #opensource #cybersecurite",positive
+5074536b-9749-4ee1-a14f-7a24182fee4e,tiktok,fr,"Très impressionné par les progrès sur les dashboards BI, un vrai gain de productivité #football #postgresql #python",positive
+261e43aa-4731-4c7c-bb11-6d184ac732b4,reddit,fr,Franchement convaincu par la stabilité et la rapidité de les architectures Lakehouse #bigdata #python #ingenieur,positive
+e5521ad1-6bce-4e26-9e82-23acfbf05ba9,tiktok,fr,"Très impressionné par les progrès sur PostgreSQL, un vrai gain de productivité #devops #opensource #climat",positive
+480d457e-5eac-48e8-a5b2-97f2aebb121c,instagram,fr,Franchement convaincu par la stabilité et la rapidité de la cybersécurité #streamlit #techmaroc #ia2027,positive
+fd913cb9-7575-48d7-9220-6aea094f4ef4,tiktok,fr,Excellent retour d'expérience avec la qualité des données aujourd'hui ! Performances remarquables #kubernetes #ingenieur #python,positive
+7039a10e-4ba3-45ee-9995-36d8c26e6dff,tiktok,fr,"Quelle avancée majeure pour le cloud hybride cette année, hâte de voir la suite ! #techmaroc #streamlit #docker",positive
+3bf4d77c-99ce-4d86-86ef-dd8a13038763,instagram,fr,Franchement convaincu par la stabilité et la rapidité de la qualité des données #casablanca #ingenieur,positive
+a3d2e30b-2699-4648-ab42-023a25fad457,x,fr,"Ça explose sur les réseaux : Super atelier sur la cybersécurité : clair, concret et directement applicable #devops #emgrabat #python",positive
+f7ceb4a3-acb1-4359-a142-7117f6d17f02,x,fr,"Quelle avancée majeure pour CamemBERT cette année, hâte de voir la suite ! #rabat #postgresql",positive
+33dfeff6-0ef6-4a2a-bcc9-cdf10d88fa93,x,fr,Franchement convaincu par la stabilité et la rapidité de l'écosystème open-source #bigdata #rabat,positive
+40d70819-9132-433b-961e-d187cb5d6478,x,fr,"Sujet le plus partagé du moment — Quelle avancée majeure pour MinIO cette année, hâte de voir la suite ! #techmaroc #streamlit #rabat",positive
+1f68f8b7-df2e-4731-8712-ef99a8d11388,reddit,fr,Adopter l'analyse de sentiments a transformé notre pipeline de données en quelques jours #ingenieur #opensource,positive
+baabf7ec-2eca-49b7-9087-ba7334bbc278,tiktok,fr,Bravo à l'équipe pour cette démonstration réussie autour de les architectures Lakehouse #spark #analytics #cybersecurite,positive
+c931065a-be06-4f44-a8e6-9d584c103b64,instagram,fr,Franchement convaincu par la stabilité et la rapidité de l'intelligence artificielle générative #casablanca #rabattech #bigdata,positive
+acde0396-b372-4c80-a28c-4048d3b2a105,instagram,fr,"Merci pour le partage sur le cloud hybride, une ressource indispensable pour la communauté #fintech #postgresql",positive
+bd887e6d-af6d-4dda-b743-7b133fad3a60,instagram,fr,Excellent retour d'expérience avec Apache Kafka aujourd'hui ! Performances remarquables #ingenieur #fintech,positive
+4a644ecf-70d9-43b6-87e8-fc2a0fba1017,x,fr,Excellent retour d'expérience avec le marché tech au Maroc aujourd'hui ! Performances remarquables #streamlit,positive
+fbcf5d7b-c143-48aa-a993-a0e555552e00,tiktok,fr,"Merci pour le partage sur le Data Warehousing, une ressource indispensable pour la communauté #ia2027",positive
+47a1c3e6-1f46-4a32-a44c-8c75bf1dfa56,tiktok,fr,"Super atelier sur MinIO : clair, concret et directement applicable #mobilite",positive
+075b359e-0bc7-44b8-b1c1-ffc1b9e4c998,x,fr,"Très impressionné par les progrès sur Streamlit, un vrai gain de productivité #opensource",positive
+2f4b8ba4-900c-411e-8a4e-00b9ffe69ea3,x,fr,"Très impressionné par les progrès sur le marché tech au Maroc, un vrai gain de productivité #rabat",positive
+6d0102f9-83c6-486c-bc5f-eb6aab1635f0,instagram,fr,"Très impressionné par les progrès sur MinIO, un vrai gain de productivité #opensource",positive
+1627e3cf-2825-404b-9845-421fee71a35e,instagram,fr,"Quelle avancée majeure pour l'analyse de sentiments cette année, hâte de voir la suite ! #startupmaroc #rabat",positive
+66a4372a-997e-43d1-b87a-d8968278e194,instagram,fr,"Quelle avancée majeure pour les pipelines Medallion cette année, hâte de voir la suite ! #python #climat",positive
+582d45dc-38e6-421b-ae38-a9e9f377071a,reddit,fr,Bravo à l'équipe pour cette démonstration réussie autour de le marché tech au Maroc #python #rabat,positive
+e185d3d0-b3bf-47cc-9ab6-33a13bd64183,reddit,fr,"Très impressionné par les progrès sur l'intelligence artificielle générative, un vrai gain de productivité #ingenieur #analytics",positive
+5a9e57e3-bd9b-41bc-84a9-d4fef0b366c7,instagram,fr,"Merci pour le partage sur Apache Spark, une ressource indispensable pour la communauté #rabat #streamlit #casablanca",positive
+d11b3751-850f-4ab7-9093-28036f4e8fa4,instagram,fr,Adopter les dashboards BI a transformé notre pipeline de données en quelques jours #datawarehouse #techmaroc,positive
+35a853a9-9165-411e-9db9-34337cf52bcc,instagram,fr,"Merci pour le partage sur CamemBERT, une ressource indispensable pour la communauté #cloudoutage #postgresql",positive
+39c2bbed-e4e6-43fc-9506-2c3883c71a7b,tiktok,fr,Adopter les architectures Lakehouse a transformé notre pipeline de données en quelques jours #ingenieur #bigdata,positive
+6226f94c-5861-4a4b-b04a-178c750c81de,reddit,fr,Direct : Franchement convaincu par la stabilité et la rapidité de le Data Warehousing #bigdata,positive
+cca97f81-8438-4157-a885-f19edcac3096,tiktok,fr,Adopter Apache Iceberg a transformé notre pipeline de données en quelques jours #camembert,positive
