@@ -11,6 +11,7 @@ Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synt
 | `SOC-6` | Générateurs Python/Faker (`users`, `posts`, `hashtags`) | Anas Haddou | ✅ Terminé |
 | `SOC-7` | Conception Star Schema (4 faits, 6 dimensions) | Mohammed Amine Tayek | ✅ Terminé |
 | `SOC-8` | Générateurs interactions (`comments`, `reactions`, `shares`) | Anas Haddou | ✅ Terminé |
+| `SOC-9` | Environnement NLP & jeu de test annoté | Mohammed Amine Tayek | ✅ Terminé |
 | `SOC-10` | Déploiement Kafka (5 topics sociaux & producers Python) | Anas Haddou | ✅ Terminé |
 | `SOC-11` | Ingestion MinIO / Apache Iceberg (Bronze + repli batch) | Anas Haddou | ✅ Terminé |
 
@@ -124,6 +125,28 @@ Extension de [services/python-generator/](services/python-generator/README.md) p
 
 ---
 
+## Livrables `SOC-9` (Environnement NLP & jeu de test annoté)
+
+Voir [services/nlp-service/](services/nlp-service/README.md) :
+
+- **Jeu de test** : `testset_annote/testset.{csv,jsonl}`, `600` posts conformes à `post.schema.json` (`100` par langue `fr`/`en` et par sentiment), annotés par la vérité de génération `sentiment_truth`.
+- **Scripts** : `build_testset.py` (construction) et `evaluate.py` (évaluation).
+- **Modèle** : `cardiffnlp/twitter-xlm-roberta-base-sentiment`, sans réentraînement.
+
+### Résultats mesurés (600 posts)
+
+| Périmètre | Accuracy | F1 macro |
+|---|---|---|
+| global | `0,980` | `0,980` |
+| en | `1,000` | `1,000` |
+| fr | `0,960` | `0,960` |
+
+*Limite : textes issus de phrases types, scores non représentatifs de vrais réseaux sociaux.*
+
+Rapport complet : [SOC-9_verification_report.txt](SOC-9_verification_report.txt).
+
+---
+
 ## Livrables `SOC-10` (Kafka KRaft — 5 topics & producers Python)
 
 - **[infra/kafka/create_topics.sh](infra/kafka/create_topics.sh)** — Création idempotente des 5 topics (`social.users`, `social.posts`, `social.comments`, `social.reactions`, `social.shares` — 3 partitions, RF=1) et inspection `--describe`.
@@ -181,7 +204,7 @@ socialpulse/
 ├── services/
 │   ├── streamlit-bi/            # SOC-5 : Dockerfile + app.py (diagnostic live)
 │   ├── python-generator/        # SOC-6, SOC-8 & SOC-10 : générateurs, producer Kafka, tests
-│   └── nlp-service/             # Emplacement SOC-9 / SOC-15 / SOC-17
+│   └── nlp-service/             # SOC-9 : jeu de test & évaluation (SOC-15 / SOC-17 à venir)
 ├── spark-apps/                  # SOC-11+ : common.py, ingest_bronze_{kafka,batch}.py, verify_bronze.py
 ├── docker-compose.yml
 ├── .env.example
@@ -191,6 +214,7 @@ socialpulse/
 ├── SOC-6_verification_report.txt
 ├── SOC-7_verification_report.txt
 ├── SOC-8_verification_report.txt
+├── SOC-9_verification_report.txt
 ├── SOC-10_verification_report.txt
 └── SOC-11_verification_report.txt
 ```
