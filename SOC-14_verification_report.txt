@@ -1,0 +1,93 @@
+==================================================================
+SOCIALPULSE — RAPPORT DE VERIFICATION TICKET SOC-14
+Date : 2026-12-31 22:50:12 UTC
+Tache : J8-J9 - Jobs PySpark couche Silver (nettoyage & dedup)
+==================================================================
+
+1. CONTEXTE D'EXECUTION
+- Cluster Spark Standalone : spark://spark-master:7077 (Apache Spark 3.5.3, Java 11.0.24)
+- Executor : 2 coeurs, 1024 MiB RAM | Driver : 1024 MiB RAM
+- Catalogue Apache Iceberg v2 : socialpulse (JDBC PostgreSQL, schema iceberg_catalog)
+- Namespace ecrit : socialpulse.silver (7 tables ACID v2 Parquet)
+- Miroir Parquet : s3a://silver/<table>/ (+ quarantaine s3a://silver/_quarantine/ si rejets)
+- Livrables :
+  * spark-apps/silver_transforms.py (transformations pures reutilisables)
+  * spark-apps/transform_silver.py  (job Bronze -> Silver idempotent)
+  * spark-apps/verify_silver.py     (verification qualite & parite Parquet)
+  * spark-apps/test_silver_quality.py (tests unitaires sur donnees sales)
+
+2. TESTS DE ROBUSTESSE SUR DONNEES SALES (test_silver_quality.py)
+- Mode : local[2] avec --py-files /opt/spark-apps/silver_transforms.py
+- Resultat : PASS (6/6 entites validees)
+- Cas verifies :
+  * Doublons UUID : conservation deterministe de la derniere version (timestamp / kafka_offset)
+  * JSON malforme, champs obligatoires nulls ou chaines vides : rejetes et comptes
+  * Enums invalides (plateforme, reaction_type, target_channel) : rejetes
+  * Normalisation UTF-8 NFC (e + U+0301 -> e accentue), suppression caracteres de controle
+    (U+0007, U+200B, U+0000) et reduction des espaces multiples
+  * Conversion UTC des timestamps avec offsets (+01:00 -> -1h, +02:00 -> -2h) + date_key AAAAMMJJHH
+  * Nettoyage, deduplication et explosion des hashtags (#BigData, bigdata, #TechMaroc -> bigdata, techmaroc)
+  * Normalisation reply_to_id non-UUID -> NULL
+
+3. TRANSFORMATION LIVE BRONZE -> SILVER (transform_silver.py)
+- Duree totale : 85.564 s | Statut : PASS
+- Totaux : 70 119 lignes Bronze lues | 0 rejet | 0 doublon supprime | 70 119 lignes core Silver
+           + 20 094 lignes extraites dans silver.post_hashtags = 90 213 lignes Silver au total
+
+Table                | Bronze | Rejets | Doublons | Silver | Partitionnement        | Duree (s)
+---------------------+--------+--------+----------+--------+------------------------+----------
+silver.hashtags      |     35 |      0 |        0 |     35 | (non partitionnee)     |    16.216
+silver.users         |  1 000 |      0 |        0 |  1 000 | platform               |     5.536
+silver.posts         | 10 000 |      0 |        0 | 10 000 | event_date, platform   |    14.187
+silver.post_hashtags |      - |      - |        - | 20 094 | event_date, platform   |     8.171
+silver.comments      | 10 190 |      0 |        0 | 10 190 | event_date, platform   |     9.851
+silver.reactions     | 40 708 |      0 |        0 | 40 708 | event_date, platform   |    18.707
+silver.shares        |  8 186 |      0 |        0 |  8 186 | event_date, platform   |     8.298
+
+4. VERIFICATION QUALITE COUCHE SILVER (verify_silver.py)
+- Duree totale : 46.743 s | Statut global : PASS
+- Parite Iceberg <-> Parquet (s3a://silver/) : 7/7 tables identiques (100 %)
+- Snapshots Iceberg v2 : 1 snapshot/table (operation: append)
+- Cles primaires (null / doublons) : 0 null, 0 doublon sur les 6 tables core
+- Table extraite silver.post_hashtags (20 094 lignes) :
+  * Paires (post_id, tag_name) dupliquees : 0
+  * Format hashtag invalide (^[^#\sA-Z]+$) : 0
+  * hashtag_id non resolus vs silver.hashtags : 0
+- Integrite referentielle (FK orphelines, 10 controles) :
+  * posts -> users                 : 0
+  * post_hashtags -> posts         : 0
+  * post_hashtags -> hashtags      : 0
+  * comments -> posts / users      : 0 / 0
+  * reactions -> posts / users     : 0 / 0
+  * shares -> posts / users        : 0 / 0
+  * comments.reply_to_id -> self   : 0
+- Alignement Data Warehouse (SOC-12) :
+  * users.follower_tier : nano 850 | micro 129 | mid 18 | macro 3
+  * posts.date_key (AAAAMMJJHH) : 2026120100 -> 2026123123
+
+5. CATALOGUE JDBC POSTGRESQL (iceberg_catalog.iceberg_tables)
+13 tables enregistrees : 6 bronze (comments, hashtags, posts, reactions, shares, users)
+                       + 7 silver (comments, hashtags, post_hashtags, posts, reactions, shares, users)
+
+6. CONTENU MINIO (bucket silver/)
+comments/  hashtags/  post_hashtags/  posts/  reactions/  shares/  users/
+
+7. COMMANDES REPRODUCTIBLES
+docker exec socialpulse-spark-master /opt/spark/bin/spark-submit --master "local[2]" \
+  --py-files /opt/spark-apps/silver_transforms.py /opt/spark-apps/test_silver_quality.py
+
+docker exec socialpulse-spark-master sh -c 'CP=$(ls /opt/spark/extra-jars/*.jar | paste -sd: -); \
+  /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  --driver-class-path "$CP" --conf "spark.executor.extraClassPath=$CP" \
+  --py-files /opt/spark-apps/common.py,/opt/spark-apps/silver_transforms.py \
+  /opt/spark-apps/transform_silver.py --master spark://spark-master:7077'
+
+docker exec socialpulse-spark-master sh -c 'CP=$(ls /opt/spark/extra-jars/*.jar | paste -sd: -); \
+  /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  --driver-class-path "$CP" --conf "spark.executor.extraClassPath=$CP" \
+  --py-files /opt/spark-apps/common.py,/opt/spark-apps/silver_transforms.py,/opt/spark-apps/transform_silver.py \
+  /opt/spark-apps/verify_silver.py --master spark://spark-master:7077'
+
+==================================================================
+CONCLUSION : Couche Silver Iceberg v2 (SOC-14) prete pour SOC-15 / SOC-16.
+==================================================================

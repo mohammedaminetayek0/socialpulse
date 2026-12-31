@@ -16,6 +16,12 @@ Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synt
 | `SOC-11` | Ingestion MinIO / Apache Iceberg (Bronze + repli batch) | Anas Haddou | ✅ Terminé |
 | `SOC-12` | Scripts SQL DDL Data Warehouse PostgreSQL | Mohammed Amine Tayek | ✅ Terminé |
 | `SOC-13` | Initiation PySpark & Démo fin de Sprint 1 | Anas Haddou | ✅ Terminé |
+
+## État d'avancement (Sprint 2)
+
+| Ticket | Tâche | Responsable | Statut |
+|---|---|---|---|
+| `SOC-14` | Jobs PySpark couche Silver (nettoyage & dédup) | Anas Haddou | ✅ Terminé |
  
 ---
  
@@ -235,6 +241,23 @@ docker exec socialpulse-spark-master rm -f /tmp/soc9_testset.jsonl
  
 ---
  
+## Livrables `SOC-14` (Jobs PySpark couche Silver — nettoyage, déduplication & normalisation)
+
+- **[spark-apps/silver_transforms.py](spark-apps/silver_transforms.py)** — Transformations PySpark pures alignées sur `SOC-4` et `SOC-12` : parsing JSON typé, filtrage des nulls/enums invalides (avec flux quarantaine), déduplication UUID déterministe (`Window.partitionBy`), normalisation UTF-8 NFC + suppression des caractères de contrôle, conversion stricte UTC (`event_date`, `date_key` `AAAAMMJJHH`), calcul `follower_tier` et normalisation/explosion des hashtags.
+- **[spark-apps/transform_silver.py](spark-apps/transform_silver.py)** — Job idempotent Bronze → **7 tables Apache Iceberg v2** (`socialpulse.silver.{hashtags,users,posts,post_hashtags,comments,reactions,shares}`, catalogue JDBC PostgreSQL) + miroir Parquet `s3a://silver/` (+ `s3a://silver/_quarantine/` si rejets).
+- **[spark-apps/verify_silver.py](spark-apps/verify_silver.py)** — Vérification des snapshots Iceberg, parité Iceberg ↔ Parquet, PK (`null`/doublons), 10 contrôles FK (dont `post_hashtags` et `reply_to_id`) et format des hashtags.
+- **[spark-apps/test_silver_quality.py](spark-apps/test_silver_quality.py)** — Tests sur données volontairement sales (doublons UUID, JSON cassé, nulls, enums invalides, UTF-8 NFD `e\u0301 → é`, timestamps `+01:00`/`+02:00 → UTC`, `#BigData → bigdata`).
+
+### Vérification mesurée (cluster Spark Standalone live, `2026-12-31`)
+
+- **Tests données sales (`test_silver_quality.py`) :** **`PASS` (6/6 entités)**
+- **Transformation Bronze → Silver (`transform_silver.py`) :** **`PASS` en `85,56 s`** — `70 119` lignes Bronze lues, `0` rejet, `0` doublon supprimé, `70 119` lignes core Silver + **`20 094` lignes extraites** dans `silver.post_hashtags` (**`90 213` lignes Silver**)
+- **Vérification qualité (`verify_silver.py`) :** **`PASS` en `46,74 s`** — **7/7 parité Iceberg ↔ Parquet**, `0` PK nulle/doublon, **`0` FK orpheline (10 contrôles)**, `0` format hashtag invalide, `0` paire `(post_id, tag_name)` dupliquée, `posts.date_key` `2026120100 → 2026123123`
+- **Catalogue JDBC PostgreSQL :** **13 tables** enregistrées (`6` `bronze` + `7` `silver`)
+- Rapport complet : [SOC-14_verification_report.txt](SOC-14_verification_report.txt).
+
+---
+
 ## Arborescence
  
 ```text
@@ -249,7 +272,7 @@ socialpulse/
 │   ├── streamlit-bi/            # SOC-5 : Dockerfile + app.py (diagnostic live)
 │   ├── python-generator/        # SOC-6, SOC-8 & SOC-10 : générateurs, producer Kafka, tests
 │   └── nlp-service/             # SOC-9 : jeu de test & évaluation (SOC-15 / SOC-17 à venir)
-├── spark-apps/                  # SOC-11 & SOC-13 : common.py, ingest_bronze_*.py, verify_bronze.py, demo_sprint1.py
+├── spark-apps/                  # SOC-11, SOC-13 & SOC-14 : Bronze, démo S1, Silver (transform/verify/tests)
 ├── docker-compose.yml
 ├── .env.example
 ├── Makefile
@@ -262,6 +285,7 @@ socialpulse/
 ├── SOC-10_verification_report.txt
 ├── SOC-11_verification_report.txt
 ├── SOC-12_verification_report.txt
-└── SOC-13_verification_report.txt
+├── SOC-13_verification_report.txt
+└── SOC-14_verification_report.txt
 ```
  
