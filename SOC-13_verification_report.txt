@@ -1,0 +1,87 @@
+==================================================================
+SOCIALPULSE — RAPPORT DE VERIFICATION TICKET SOC-13
+Date : 2026-12-31 08:53:38 UTC
+Tache : J7 - Initiation PySpark & Demo fin de Sprint 1
+==================================================================
+
+1. CONTEXTE D'EXECUTION
+- Cluster Spark Standalone : spark://spark-master:7077 (Apache Spark 3.5.3, Java 11.0.24)
+- Executor : 2 coeurs, 1024 MiB RAM | Driver : 1024 MiB RAM
+- Catalogue Apache Iceberg v2 : socialpulse (JDBC PostgreSQL, schema iceberg_catalog)
+- Stockage objet : MinIO S3A (s3a://iceberg-warehouse & s3a://bronze)
+- Script execute : spark-apps/demo_sprint1.py
+- Duree totale bout en bout : 36.146 s
+- Statut global : PASS
+
+2. COHERENCE COUCHE BRONZE (ICEBERG / PARQUET / PLAN B / TIME-TRAVEL)
+Duree : 23.047 s | Total : 70 119 lignes | all_consistent : true
+
+Table       | Iceberg | Parquet | Batch Fallback | Snapshots | Time-travel (VERSION AS OF)
+------------+---------+---------+----------------+-----------+----------------------------
+hashtags    |      35 |      35 |             35 |         1 | 35 (snap 2431135974737277620)
+users       |   1 000 |   1 000 |          1 000 |         1 | 1 000 (snap 5039503549629932199)
+posts       |  10 000 |  10 000 |         10 000 |         1 | 10 000 (snap 332695905399744346)
+comments    |  10 190 |  10 190 |         10 190 |         1 | 10 190 (snap 2634828915423539808)
+reactions   |  40 708 |  40 708 |         40 708 |         1 | 40 708 (snap 288128680782538392)
+shares      |   8 186 |   8 186 |          8 186 |         1 | 8 186 (snap 538789022856158270)
+
+3. CONTROLES QUALITE SOC-4 SOUS PYSPARK (parsing raw_json type)
+Duree : 6.805 s | Statut : PASS
+- Cles primaires (null / doublons) :
+  * hashtags  : 35 lignes, 0 null, 0 doublon
+  * users     : 1 000 lignes, 0 null, 0 doublon
+  * posts     : 10 000 lignes, 0 null, 0 doublon
+  * comments  : 10 190 lignes, 0 null, 0 doublon
+  * reactions : 40 708 lignes, 0 null, 0 doublon
+  * shares    : 8 186 lignes, 0 null, 0 doublon
+- Integrite referentielle (FK orphelines) :
+  * posts -> users               : 0
+  * comments -> posts            : 0
+  * comments -> users            : 0
+  * reactions -> posts           : 0
+  * reactions -> users           : 0
+  * shares -> posts              : 0
+  * shares -> users              : 0
+  * comments.reply_to_id -> self : 0
+- Coherence temporelle (post.timestamp >= user.created_at) : 0 violation
+- Coherence plateforme (post.platform == user.platform)    : 0 mismatch
+
+4. DEMO ANALYTIQUE PYSPARK (PREPARATION SPRINT 2 SILVER/GOLD)
+Duree : 3.563 s
+- Plage temporelle posts : 2026-12-01T00:00:26Z -> 2026-12-31T23:58:46Z
+- Repartition posts par plateforme : instagram 3 100 | x 3 078 | tiktok 2 815 | reddit 1 007
+- Repartition langues : fr 6 542 (65.4%) | en 3 458 (34.6%)
+- Verite terrain sentiment_truth (evaluation NLP uniquement) : positive 4 381 | neutral 3 130 | negative 2 489
+- Engagement moyen par post (normal vs viral) :
+  * Normal (9 586 posts) : 0.82 commentaires | 3.33 reactions | 0.60 partages
+  * Viral  (  414 posts) : 5.55 commentaires | 21.32 reactions | 5.84 partages
+- Top 10 hashtags : rabat (2 778), techmaroc (1 822, viral), python (1 317),
+  opensource (1 031), ingenieur (932), dataengineering (828), bigdata (768, viral),
+  analytics (764), cybersecurite (677, viral), casablanca (574)
+- Reactions : like 18 535 | love 6 369 | wow 4 631 | angry 4 260 | haha 3 473 | sad 3 440
+- Canaux de partage : feed 3 418 | direct 1 993 | story 1 766 | external 1 009
+- Top 5 pays (users) : Maroc (604), France (144), Etats-Unis (55), Royaume-Uni (54), Canada (48)
+- Top 5 createurs (followers_cnt) :
+  * gutierreznorma844 (x, verifie, Etats-Unis) : 158 535
+  * denislelievre487  (x, verifie, France)     : 124 306
+  * noelgoncalves220  (x, verifie, France)     :  56 598
+  * cecile89308       (instagram, verifie, Maroc) : 41 583
+  * francoisgrenier887 (x, non verifie, Maroc) : 39 515
+
+5. RECOUPEMENT INTER-EQUIPE AVEC SOC-9 (JEU DE TEST NLP DE M. A. TAYEK)
+- Posts dans services/nlp-service/testset_annote/testset.jsonl : 600
+- Posts retrouves dans socialpulse.bronze.posts                : 600 / 600 (100.0 %)
+
+6. COMMANDE REPRODUCTIBLE
+docker cp services/nlp-service/testset_annote/testset.jsonl socialpulse-spark-master:/tmp/soc9_testset.jsonl
+docker exec socialpulse-spark-master sh -c 'CP=$(ls /opt/spark/extra-jars/*.jar | paste -sd: -); \
+  /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  --driver-class-path "$CP" --conf "spark.executor.extraClassPath=$CP" \
+  /opt/spark-apps/demo_sprint1.py --master spark://spark-master:7077 \
+  --soc9-testset /tmp/soc9_testset.jsonl'
+docker exec socialpulse-spark-master rm -f /tmp/soc9_testset.jsonl
+
+==================================================================
+CONCLUSION : Pipeline Sprint 1 validee bout en bout (SOC-4..SOC-11 + SOC-13)
+Seule tache restante avant cloture complete S1 : SOC-12 (DDL SQL DW PostgreSQL, M. A. Tayek)
+==================================================================

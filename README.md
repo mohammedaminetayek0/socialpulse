@@ -14,6 +14,7 @@ Plateforme Big Data, Data Warehousing et IA/NLP sur données sociales 100 % synt
 | `SOC-9` | Environnement NLP & jeu de test annoté | Mohammed Amine Tayek | ✅ Terminé |
 | `SOC-10` | Déploiement Kafka (5 topics sociaux & producers Python) | Anas Haddou | ✅ Terminé |
 | `SOC-11` | Ingestion MinIO / Apache Iceberg (Bronze + repli batch) | Anas Haddou | ✅ Terminé |
+| `SOC-13` | Initiation PySpark & Démo fin de Sprint 1 | Anas Haddou | ✅ Terminé |
 
 ---
 
@@ -191,6 +192,36 @@ Architecture **catalogue JDBC Apache Iceberg dans PostgreSQL** (`iceberg_catalog
 
 ---
 
+## Livrables `SOC-13` (Initiation PySpark & Démo fin de Sprint 1)
+
+- **[spark-apps/demo_sprint1.py](spark-apps/demo_sprint1.py)** — Validation bout en bout sur le cluster **Spark Standalone** (`spark://spark-master:7077`, Apache Spark `3.5.3`, 2 cœurs / 1 Go RAM executor) :
+  - Lecture des **6 tables Apache Iceberg v2** (`socialpulse.bronze.*`) et vérification du time-travel (`VERSION AS OF <snapshot_id>`).
+  - Concordance exacte des comptages avec **Parquet principal** (`s3a://bronze/`) et **Plan B repli batch** (`s3a://bronze/batch_fallback/`).
+  - Parsing typé de `raw_json` selon les 6 contrats `SOC-4` : vérification PK (`null`/doublons), intégrité FK (8 relations dont `reply_to_id`), cohérence temporelle et alignement plateforme.
+  - Agrégations préparatoires au Sprint 2 (Silver/Gold) : volumes par plateforme/langue, engagement moyen **normal vs viral**, Top 10 hashtags (`explode` + jointure référentiel), réactions, canaux de partage, Top 5 pays et créateurs.
+  - Recoupement inter-équipe avec le jeu de test NLP **`SOC-9`** (`services/nlp-service/testset_annote/testset.jsonl`).
+
+### Vérification mesurée (cluster Spark Standalone live, `2026-12-31`)
+
+- **Statut global :** `PASS` en **`36,15 s`** (`23,05 s` lecture/cohérence/time-travel · `6,81 s` qualité `SOC-4` · `3,56 s` agrégations)
+- **Volumes & cohérence :** **`70 119` lignes** concordantes à 100 % sur Iceberg, Parquet, Plan B batch et snapshots `VERSION AS OF`
+- **Qualité `SOC-4` :** `0` PK nulle, `0` doublon PK, `0` FK orpheline (8 contrôles), `0` violation temporelle, `0` mismatch plateforme
+- **Signal viral validé :** posts viraux (`414`) = `21,32` réactions / `5,55` commentaires / `5,84` partages en moyenne contre `3,33` / `0,82` / `0,60` sur les posts normaux (`9 586`)
+- **Recoupement `SOC-9` :** **`600 / 600` (`100,0 %`)** posts du jeu de test NLP retrouvés dans `socialpulse.bronze.posts`
+- Rapport complet : [SOC-13_verification_report.txt](SOC-13_verification_report.txt).
+
+```bash
+docker cp services/nlp-service/testset_annote/testset.jsonl socialpulse-spark-master:/tmp/soc9_testset.jsonl
+docker exec socialpulse-spark-master sh -c 'CP=$(ls /opt/spark/extra-jars/*.jar | paste -sd: -); \
+  /opt/spark/bin/spark-submit --master spark://spark-master:7077 \
+  --driver-class-path "$CP" --conf "spark.executor.extraClassPath=$CP" \
+  /opt/spark-apps/demo_sprint1.py --master spark://spark-master:7077 \
+  --soc9-testset /tmp/soc9_testset.jsonl'
+docker exec socialpulse-spark-master rm -f /tmp/soc9_testset.jsonl
+```
+
+---
+
 ## Arborescence
 
 ```text
@@ -205,7 +236,7 @@ socialpulse/
 │   ├── streamlit-bi/            # SOC-5 : Dockerfile + app.py (diagnostic live)
 │   ├── python-generator/        # SOC-6, SOC-8 & SOC-10 : générateurs, producer Kafka, tests
 │   └── nlp-service/             # SOC-9 : jeu de test & évaluation (SOC-15 / SOC-17 à venir)
-├── spark-apps/                  # SOC-11+ : common.py, ingest_bronze_{kafka,batch}.py, verify_bronze.py
+├── spark-apps/                  # SOC-11 & SOC-13 : common.py, ingest_bronze_*.py, verify_bronze.py, demo_sprint1.py
 ├── docker-compose.yml
 ├── .env.example
 ├── Makefile
@@ -216,5 +247,6 @@ socialpulse/
 ├── SOC-8_verification_report.txt
 ├── SOC-9_verification_report.txt
 ├── SOC-10_verification_report.txt
-└── SOC-11_verification_report.txt
+├── SOC-11_verification_report.txt
+└── SOC-13_verification_report.txt
 ```
