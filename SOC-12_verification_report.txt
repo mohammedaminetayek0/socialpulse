@@ -1,0 +1,33 @@
+==================================================================
+SOCIALPULSE : RAPPORT DE VERIFICATION TICKET SOC-12
+Date de verification : 2026-12-30 23:10:21 UTC
+Tache : J6 - Scripts SQL DDL Data Warehouse PostgreSQL
+Environnement : PostgreSQL 16.16 (base de test, hors Docker)
+==================================================================
+
+1. EXECUTION
+00_init_db.sql puis 02_dw_star_schema.sql : OK
+Seconde execution du script 02 : OK
+
+2. OBJETS CREES (schema dw)
+Dimensions : 6/6  (dim_date, dim_location, dim_platform, dim_sentiment, dim_topic, dim_user)
+Faits : 4/4  (fact_sentiment, fact_social_engagement, fact_trend, fact_user_activity)
+Cles etrangeres : 16
+Index ix_* : 13
+Colonnes conformes au document SOC-7 : OK
+
+3. DONNEES DE REFERENCE
+dim_platform : 4 ligne(s)
+dim_sentiment : 9 ligne(s)
+dim_topic : 1 ligne(s)
+dim_location : 1 ligne(s)
+
+4. TESTS NEGATIFS
+cle etrangere inconnue   : REJETE (OK)
+doublon sur le grain     : REJETE (OK)
+plateforme non prevue    : REJETE (OK)
+valeur negative          : REJETE (OK)
+
+5. EN ATTENTE
+- Execution dans le conteneur Docker postgres-dw
+- Chargement des donnees (ticket ulterieur)
