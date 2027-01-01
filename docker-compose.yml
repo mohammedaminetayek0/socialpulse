@@ -26,7 +26,7 @@ services:
   # 1. MinIO — Data Lake compatible S3 (Couches Bronze, Silver, Gold)
   # ----------------------------------------------------------------------------
   minio-s3:
-    image: pgsty/minio:latest
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
     container_name: socialpulse-minio
     restart: unless-stopped
     command: server /data --console-address ":9001"
@@ -49,7 +49,7 @@ services:
     mem_limit: 512m
 
   minio-init:
-    image: pgsty/mc:latest
+    image: pgsty/mc:RELEASE.2026-12-16T00-00-00Z
     container_name: socialpulse-minio-init
     depends_on:
       minio-s3:
